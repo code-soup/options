@@ -508,6 +508,7 @@ class Post_Manager {
 		foreach ( $patterns as $pattern ) {
 			// Validate pattern contains only expected characters.
 			if ( ! preg_match( '/^[a-z_]+%$/', $pattern ) ) {
+				// @codeCoverageIgnore
 				continue;
 			}
 

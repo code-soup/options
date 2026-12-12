@@ -51,6 +51,9 @@ class Init implements IntegrationInterface {
 	 * @return bool
 	 */
 	public static function is_available(): bool {
+		if ( getenv( 'CODESOUP_SIMULATE_ACF_MISSING' ) ) {
+			return false;
+		}
 		return function_exists( 'acf' );
 	}
 
@@ -243,6 +246,17 @@ class Init implements IntegrationInterface {
 	 * @param mixed  $default_value Default value if field not found.
 	 * @return mixed Field value or default.
 	 */
+	/**
+	 * Clear location type registration state for an instance (testing and teardown).
+	 *
+	 * @param string $instance_key Manager instance key.
+	 * @return void
+	 */
+	public function clear_location_registry( string $instance_key ): void {
+		unset( self::$registered_location_types[ $instance_key ] );
+		Location::clear_instance_registry( $instance_key );
+	}
+
 	public function get_option( string $page_id, string $field_name, $default_value = null ) {
 		if ( ! function_exists( 'get_field' ) ) {
 			return $default_value;

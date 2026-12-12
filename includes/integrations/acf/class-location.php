@@ -35,6 +35,16 @@ class Location extends \ACF_Location {
 	 * @param string $menu_label Menu label from config.
 	 * @return string Location type name.
 	 */
+	/**
+	 * Remove instance configuration from the location registry.
+	 *
+	 * @param string $instance_key Manager instance key.
+	 * @return void
+	 */
+	public static function clear_instance_registry( string $instance_key ): void {
+		unset( self::$instance_registry[ sanitize_key( $instance_key ) ] );
+	}
+
 	public static function create_for_instance( string $instance_key, string $menu_label ): string {
 		$sanitized_key = sanitize_key( $instance_key );
 

@@ -54,4 +54,16 @@ final class AutoloaderTest extends TestCase {
 
 		$this->assertTrue( class_exists( 'CodeSoup\\Options\\Path_Helper', true ) );
 	}
+
+	public function test_load_class_ignores_foreign_and_missing_files(): void {
+		$root       = dirname( __DIR__, 2 );
+		$autoloader = new Autoloader( $root );
+
+		$reflection = new ReflectionClass( Autoloader::class );
+		$load       = $reflection->getMethod( 'load_class' );
+		$load->setAccessible( true );
+		$load->invoke( $autoloader, 'Other\\Plugin\\Class' );
+		$load->invoke( $autoloader, 'CodeSoup\\Options\\Does_Not_Exist' );
+		$this->assertTrue( true );
+	}
 }

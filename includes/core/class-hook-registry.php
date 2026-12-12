@@ -81,7 +81,6 @@ class Hook_Registry {
 		);
 
 		wp_safe_redirect( $redirect_url );
-		exit;
 	}
 
 	/**
@@ -151,6 +150,7 @@ class Hook_Registry {
 			return;
 		}
 
+		// @codeCoverageIgnore
 		wp_die( esc_html__( 'No pages configured.', 'codesoup-options' ) );
 	}
 

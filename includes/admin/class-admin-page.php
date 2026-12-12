@@ -144,6 +144,29 @@ class Admin_Page {
 	}
 
 	/**
+	 * Render tabs navigation on the post edit screen (tabs mode).
+	 *
+	 * @return void
+	 */
+	public function render_tabs_on_edit_page(): void {
+		$tab_position = $this->manager->get_config( 'tab_position' );
+		$tab_pages    = $this->manager->get_pages();
+		$active_tab   = $this->get_active_tab();
+
+		if ( ! $active_tab || empty( $tab_pages ) ) {
+			return;
+		}
+
+		$navigation_template = $this->manager->get_template_path(
+			sprintf( 'tabs/navigation/%s.php', 'top' === $tab_position ? 'horizontal' : 'vertical' )
+		);
+
+		if ( file_exists( $navigation_template ) ) {
+			require $navigation_template;
+		}
+	}
+
+	/**
 	 * Render admin page
 	 *
 	 * @return void

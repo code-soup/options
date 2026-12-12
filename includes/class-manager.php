@@ -369,12 +369,9 @@ class Manager {
 
 		$instance = self::$instances[ $instance_key ];
 
-		// Clear ACF Location static registry for this instance.
-		if ( isset( $instance->integrations['acf'] ) ) {
-			$acf_integration = $instance->integrations['acf'];
-			if ( method_exists( $acf_integration, 'clear_location_registry' ) ) {
-				$acf_integration->clear_location_registry( $instance_key );
-			}
+		$acf_integration = $instance->get_integration( 'acf' );
+		if ( $acf_integration && method_exists( $acf_integration, 'clear_location_registry' ) ) {
+			$acf_integration->clear_location_registry( $instance_key );
 		}
 
 		unset( self::$instances[ $instance_key ] );
@@ -799,7 +796,7 @@ class Manager {
 	 * @param string $value Value to sanitize.
 	 * @return string Sanitized value with only underscores as separators.
 	 */
-	private static function sanitize_post_type_value( string $value ): string {
+	public static function sanitize_post_type_value( string $value ): string {
 		// Convert to lowercase and remove invalid characters
 		$value = strtolower( $value );
 		$value = preg_replace( '/[^a-z0-9_\-]/', '', $value );

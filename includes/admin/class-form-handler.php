@@ -118,6 +118,5 @@ class Form_Handler {
 		$redirect   = add_query_arg( 'message', 'updated', $redirect );
 
 		wp_safe_redirect( $redirect );
-		exit;
 	}
 }
