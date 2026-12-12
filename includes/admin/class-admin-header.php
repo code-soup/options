@@ -59,7 +59,7 @@ class Admin_Header {
 		$page   = isset( $_GET['page'] ) ? sanitize_text_field( wp_unslash( $_GET['page'] ) ) : '';
 		$config = $this->manager->get_config();
 
-		// Check for tabs mode
+		// Check for tabs mode.
 		if ( 'tabs' === $config['ui']['mode'] ) {
 			$admin_page = $this->manager->get_admin_page();
 			if ( $admin_page && $page === $admin_page->get_page_slug() ) {
@@ -67,14 +67,14 @@ class Admin_Header {
 			}
 		}
 
-		// Check for pages mode
+		// Check for pages mode.
 		if ( 'pages' === $config['ui']['mode'] ) {
 			$pages_list_page = $this->manager->get_pages_list_page();
 			if ( $pages_list_page && $page === $pages_list_page->get_page_slug() ) {
 				return true;
 			}
 
-			// Also show on individual post edit pages
+			// Also show on individual post edit pages.
 			if ( $screen->post_type === $this->manager->get_post_type() && 'post' === $screen->base ) {
 				return true;
 			}
@@ -93,7 +93,7 @@ class Admin_Header {
 			return;
 		}
 
-		// Get logo URL using Path_Helper
+		// Get logo URL using Path_Helper.
 		$default_logo_url = Path_Helper::get_asset_url( 'media/code-soup-logo.jpg' );
 
 		$logo_url = apply_filters(
@@ -105,7 +105,7 @@ class Admin_Header {
 		$config     = $this->manager->get_config();
 		$menu_label = $config['menu']['label'];
 
-		// Get active page for tabs mode
+		// Get active page for tabs mode.
 		$active_page = null;
 		if ( 'tabs' === $config['ui']['mode'] ) {
 			$admin_page = $this->manager->get_admin_page();
@@ -116,14 +116,14 @@ class Admin_Header {
 			}
 		}
 
-		// Allow custom header template via filter
+		// Allow custom header template via filter.
 		$template_path = apply_filters(
 			'codesoup_options_header_template',
 			$this->manager->get_template_path( 'header/default.php' ),
 			$this->manager->get_instance_key()
 		);
 
-		// Validate template exists
+		// Validate template exists.
 		if ( file_exists( $template_path ) ) {
 			require $template_path;
 		}
@@ -140,7 +140,7 @@ class Admin_Header {
 			return;
 		}
 
-		// Don't enqueue if styles are disabled
+		// Don't enqueue if styles are disabled.
 		$config = $this->manager->get_config();
 		if ( $config['assets']['disable_styles'] ) {
 			return;

@@ -27,6 +27,7 @@
 
 	<php>
 		<const name="ABSPATH" value="/tmp/wordpress/"/>
+		<const name="WP_DEBUG" value="true"/>
 		<ini name="error_reporting" value="-1"/>
 		<ini name="display_errors" value="1"/>
 	</php>
