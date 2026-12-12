@@ -43,7 +43,8 @@ if ( ! function_exists( 'sanitize_key' ) ) {
 	 * @return string
 	 */
 	function sanitize_key( string $key ): string {
-		return strtolower( preg_replace( '/[^a-z0-9_\-]/', '', $key ) ?? '' );
+		$key = strtolower( $key );
+		return preg_replace( '/[^a-z0-9_\-]/', '', $key ) ?? '';
 	}
 }
 
@@ -76,6 +77,10 @@ if ( ! function_exists( 'get_post_types' ) ) {
 	 * @return array<int|string,string>
 	 */
 	function get_post_types( array $args = array(), string $output = 'names' ): array {
+		unset( $args, $output );
+		if ( isset( $GLOBALS['codesoup_test_post_type_names'] ) ) {
+			return $GLOBALS['codesoup_test_post_type_names'];
+		}
 		return array();
 	}
 }
@@ -89,6 +94,8 @@ if ( ! function_exists( 'add_action' ) ) {
 	 * @return void
 	 */
 	function add_action( string $hook, $callback, int $priority = 10, int $accepted_args = 1 ): void {
+		unset( $accepted_args );
+		$GLOBALS['codesoup_test_actions'][ $hook ][ $priority ][] = $callback;
 	}
 }
 
@@ -97,7 +104,7 @@ if ( ! function_exists( 'is_admin' ) ) {
 	 * @return bool
 	 */
 	function is_admin(): bool {
-		return false;
+		return (bool) ( $GLOBALS['codesoup_test_is_admin'] ?? false );
 	}
 }
 
@@ -128,6 +135,12 @@ if ( ! function_exists( 'maybe_unserialize' ) ) {
 	}
 }
 
+if ( ! function_exists( 'wp_normalize_path' ) ) {
+	function wp_normalize_path( string $path ): string {
+		return str_replace( '\\', '/', $path );
+	}
+}
+
 if ( ! function_exists( 'trailingslashit' ) ) {
 	/**
 	 * @param string $string String.
@@ -145,7 +158,8 @@ if ( ! function_exists( 'wp_verify_nonce' ) ) {
 	 * @return false|int
 	 */
 	function wp_verify_nonce( string $nonce, string $action ) {
-		return 1;
+		unset( $nonce, $action );
+		return ! empty( $GLOBALS['codesoup_test_verify_nonce'] ) ? 1 : false;
 	}
 }
 
@@ -155,7 +169,11 @@ if ( ! function_exists( 'current_user_can' ) ) {
 	 * @return bool
 	 */
 	function current_user_can( string $capability ): bool {
-		return true;
+		$map = $GLOBALS['codesoup_test_capabilities'] ?? null;
+		if ( is_array( $map ) ) {
+			return ! empty( $map[ $capability ] );
+		}
+		return (bool) ( $GLOBALS['codesoup_test_user_can'] ?? true );
 	}
 }
 
@@ -210,6 +228,8 @@ if ( ! class_exists( 'WP_Post' ) ) {
 		public $post_content;
 		/** @var string */
 		public $post_name;
+		/** @var string */
+		public $post_title;
 
 		/**
 		 * @param array<string,mixed> $args Args.
@@ -219,6 +239,7 @@ if ( ! class_exists( 'WP_Post' ) ) {
 			$this->post_type    = (string) ( $args['post_type'] ?? 'post' );
 			$this->post_content = (string) ( $args['post_content'] ?? '' );
 			$this->post_name    = (string) ( $args['post_name'] ?? '' );
+			$this->post_title   = (string) ( $args['post_title'] ?? '' );
 		}
 	}
 }
@@ -241,6 +262,10 @@ if ( ! class_exists( 'WP_Error' ) ) {
 			$this->code    = $code;
 			$this->message = $message;
 		}
+
+		public function get_error_message(): string {
+			return $this->message;
+		}
 	}
 }
 
@@ -248,9 +273,30 @@ if ( ! class_exists( 'WP_Error' ) ) {
  * Reset in-memory post fixtures between tests.
  */
 function codesoup_test_reset_posts(): void {
-	$GLOBALS['codesoup_test_posts']      = array();
-	$GLOBALS['codesoup_test_post_meta']  = array();
-	$GLOBALS['codesoup_test_wpdb_updates'] = array();
+	$GLOBALS['codesoup_test_posts']           = array();
+	$GLOBALS['codesoup_test_post_meta']       = array();
+	$GLOBALS['codesoup_test_wpdb_updates']    = array();
+	$GLOBALS['codesoup_test_actions']         = array();
+	$GLOBALS['codesoup_test_filters']         = array();
+	$GLOBALS['codesoup_test_options']         = array();
+	$GLOBALS['codesoup_test_post_types']      = array();
+	$GLOBALS['codesoup_test_roles']           = array();
+	$GLOBALS['codesoup_test_is_admin']        = false;
+	$GLOBALS['codesoup_test_user_can']        = true;
+	unset( $GLOBALS['codesoup_test_capabilities'] );
+	$GLOBALS['codesoup_test_verify_nonce']    = true;
+	$GLOBALS['codesoup_test_acf_available']   = false;
+	$GLOBALS['codesoup_test_acf_fields']      = array();
+	$GLOBALS['codesoup_test_did_action']      = array();
+	$GLOBALS['codesoup_test_redirect_url']    = null;
+	$GLOBALS['codesoup_test_enqueued']        = array( 'style' => array(), 'script' => array() );
+	$GLOBALS['codesoup_test_meta_boxes']      = array();
+	$GLOBALS['codesoup_test_screen']          = null;
+	$GLOBALS['codesoup_test_get_posts']       = array();
+	$GLOBALS['codesoup_test_wpdb_update_fail'] = false;
+	$GLOBALS['pagenow']                       = 'index.php';
+	$_GET                                     = array();
+	$_POST                                    = array();
 }
 
 codesoup_test_reset_posts();
@@ -262,6 +308,9 @@ if ( ! class_exists( 'wpdb' ) ) {
 	class wpdb {
 		/** @var string */
 		public $posts = 'wp_posts';
+
+		/** @var string */
+		public $options = 'wp_options';
 
 		/** @var array<int, mixed> */
 		private array $last_prepare_args = array();
@@ -310,12 +359,28 @@ if ( ! class_exists( 'wpdb' ) ) {
 		 * @param array<int,string>    $where_format Where format.
 		 * @return int|false
 		 */
+		/**
+		 * @param string $query Query.
+		 * @return int|false
+		 */
+		public function query( string $query ) {
+			unset( $query );
+			return 1;
+		}
+
 		public function update( string $table, array $data, array $where, array $format = array(), array $where_format = array() ) {
+			unset( $format, $where_format );
+			if ( ! empty( $GLOBALS['codesoup_test_wpdb_update_fail'] ) ) {
+				return false;
+			}
 			$GLOBALS['codesoup_test_wpdb_updates'][] = compact( 'table', 'data', 'where' );
 			if ( isset( $where['ID'], $GLOBALS['codesoup_test_posts'][ (int) $where['ID'] ] ) ) {
 				$post = $GLOBALS['codesoup_test_posts'][ (int) $where['ID'] ];
 				if ( isset( $data['post_content'] ) ) {
 					$post->post_content = (string) $data['post_content'];
+				}
+				if ( isset( $data['post_name'] ) ) {
+					$post->post_name = (string) $data['post_name'];
 				}
 				return 1;
 			}

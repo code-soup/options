@@ -96,6 +96,7 @@ class Form_Handler {
 			);
 		}
 
+		// phpcs:disable WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound, WordPress.NamingConventions.PrefixAllGlobals.DynamicHooknameFound -- Core WordPress save hooks.
 		do_action(
 			'save_post',
 			$post_id,
@@ -112,12 +113,12 @@ class Form_Handler {
 			get_post( $post_id ),
 			true
 		);
+		// phpcs:enable
 
 		$admin_page = $this->manager->get_admin_page();
 		$redirect   = $admin_page->get_tab_url( $page_id );
 		$redirect   = add_query_arg( 'message', 'updated', $redirect );
 
 		wp_safe_redirect( $redirect );
-		exit;
 	}
 }
