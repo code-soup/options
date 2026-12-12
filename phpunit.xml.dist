@@ -1,14 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <phpunit
 	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-	xsi:noNamespaceSchemaLocation="https://schema.phpunit.de/9.6/phpunit.xsd"
+	xsi:noNamespaceSchemaLocation="vendor/phpunit/phpunit/phpunit.xsd"
 	bootstrap="tests/bootstrap.php"
-	backupGlobals="false"
 	colors="true"
-	convertErrorsToExceptions="true"
-	convertNoticesToExceptions="true"
-	convertWarningsToExceptions="true"
-	verbose="true"
+	cacheDirectory=".phpunit.cache"
 >
 	<testsuites>
 		<testsuite name="unit">
@@ -19,7 +15,7 @@
 		</testsuite>
 	</testsuites>
 
-	<coverage>
+	<source>
 		<include>
 			<directory suffix=".php">includes</directory>
 		</include>
@@ -27,7 +23,7 @@
 			<directory>includes/templates</directory>
 			<file>includes/index.php</file>
 		</exclude>
-	</coverage>
+	</source>
 
 	<php>
 		<const name="ABSPATH" value="/tmp/wordpress/"/>
