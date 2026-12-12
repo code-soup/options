@@ -45,7 +45,7 @@ final class ManagerTest extends TestCase {
 	/**
 	 * @return array<string, array{0: string, 1: string}>
 	 */
-	public function normalize_slug_provider(): array {
+	public static function normalize_slug_provider(): array {
 		return array(
 			'dashes'      => array( 'My_Settings_Page', 'my-settings-page' ),
 			'underscores' => array( 'foo__bar', 'foo-bar' ),
