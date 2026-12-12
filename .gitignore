@@ -122,3 +122,4 @@ package-lock.json
 # Distribution archives
 *.zip
 *.tgz
+.phpunit.result.cache
