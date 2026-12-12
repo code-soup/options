@@ -21,7 +21,7 @@ final class AutoloaderTest extends TestCase {
 	/**
 	 * @return array<string, array{0: string, 1: string}>
 	 */
-	public function class_file_provider(): array {
+	public static function class_file_provider(): array {
 		return array(
 			'manager'     => array( Manager::class, 'includes/class-manager.php' ),
 			'config'      => array( Config_Helper::class, 'includes/utilities/class-config-helper.php' ),
