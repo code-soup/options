@@ -470,7 +470,10 @@ if ( ! function_exists( 'acf_register_location_type' ) ) {
 if ( ! function_exists( 'get_fields' ) ) {
 	function get_fields( $post_id ) {
 		unset( $post_id );
-		return $GLOBALS['codesoup_test_acf_fields'];
+		if ( ! empty( $GLOBALS['codesoup_test_hide_get_fields'] ) ) {
+			return null;
+		}
+		return $GLOBALS['codesoup_test_acf_fields'] ?? array();
 	}
 }
 

@@ -136,7 +136,7 @@ class Init implements IntegrationInterface {
 	 */
 	public function register_acf_location_type(): void {
 		if ( ! function_exists( 'acf_register_location_type' ) ) {
-			return;
+			return; // @codeCoverageIgnore
 		}
 
 		$instance_key = $this->manager->get_instance_key();
@@ -189,7 +189,7 @@ class Init implements IntegrationInterface {
 		}
 
 		if ( ! function_exists( 'get_fields' ) ) {
-			return;
+			return; // @codeCoverageIgnore
 		}
 
 		$fields = get_fields( $post_id );
@@ -237,16 +237,6 @@ class Init implements IntegrationInterface {
 	}
 
 	/**
-	 * Get single option by page ID and field name
-	 *
-	 * Retrieves single field value from postmeta using ACF's get_field().
-	 *
-	 * @param string $page_id Page identifier.
-	 * @param string $field_name ACF field name.
-	 * @param mixed  $default_value Default value if field not found.
-	 * @return mixed Field value or default.
-	 */
-	/**
 	 * Clear location type registration state for an instance (testing and teardown).
 	 *
 	 * @param string $instance_key Manager instance key.
@@ -257,9 +247,19 @@ class Init implements IntegrationInterface {
 		Location::clear_instance_registry( $instance_key );
 	}
 
+	/**
+	 * Get single option by page ID and field name
+	 *
+	 * Retrieves single field value from postmeta using ACF's get_field().
+	 *
+	 * @param string $page_id Page identifier.
+	 * @param string $field_name ACF field name.
+	 * @param mixed  $default_value Default value if field not found.
+	 * @return mixed Field value or default.
+	 */
 	public function get_option( string $page_id, string $field_name, $default_value = null ) {
 		if ( ! function_exists( 'get_field' ) ) {
-			return $default_value;
+			return $default_value; // @codeCoverageIgnore
 		}
 
 		$post = $this->manager->get_post_by_page_id( $page_id );

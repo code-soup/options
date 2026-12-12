@@ -152,6 +152,7 @@ class Autoloader {
 }
 
 // Prevent multiple registrations.
+// phpcs:ignore Squiz.Commenting.InlineComment.InvalidEndChar
 // @codeCoverageIgnoreStart
 if ( ! defined( 'CODESOUP_OPTIONS_AUTOLOADER_REGISTERED' ) ) {
 	define( 'CODESOUP_OPTIONS_AUTOLOADER_REGISTERED', true );

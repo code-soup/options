@@ -9,7 +9,8 @@ namespace CodeSoup\Options\Integrations;
 
 use CodeSoup\Options\Manager;
 
-// Don't allow direct access to file.
+// Do not allow direct access to file.
+// phpcs:ignore Squiz.Commenting.InlineComment.InvalidEndChar
 // @codeCoverageIgnoreStart
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;

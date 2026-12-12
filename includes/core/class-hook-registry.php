@@ -52,7 +52,7 @@ class Hook_Registry {
 		add_filter( 'submenu_file', array( $this, 'set_submenu_file' ) );
 		add_filter( 'wp_insert_post_data', array( $this, 'prevent_title_update' ), 10, 2 );
 
-		// Register metaboxes
+		// Register metaboxes.
 		$metabox_registry = $this->manager->get_metabox_registry();
 		add_action( 'add_meta_boxes', array( $metabox_registry, 'register' ) );
 	}
@@ -150,8 +150,7 @@ class Hook_Registry {
 			return;
 		}
 
-		// @codeCoverageIgnore
-		wp_die( esc_html__( 'No pages configured.', 'codesoup-options' ) );
+		wp_die( esc_html__( 'No pages configured.', 'codesoup-options' ) ); // @codeCoverageIgnore
 	}
 
 	/**
