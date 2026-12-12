@@ -32,7 +32,7 @@
 		]
 	},
 	"require": {
-		"php": ">=7.4.0"
+		"php": ">=8.4.0"
 	},
 	"suggest": {
 		"advanced-custom-fields/advanced-custom-fields-pro": "Optional: Enables ACF location rules and field group management."
@@ -54,6 +54,9 @@
 		}
 	},
 	"config": {
+		"platform": {
+			"php": "8.4.0"
+		},
 		"allow-plugins": {
 			"dealerdirect/phpcodesniffer-composer-installer": true,
 			"composer/installers": true

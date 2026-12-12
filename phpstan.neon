@@ -2,7 +2,7 @@ parameters:
 	level: 5
 	paths:
 		- includes
-	phpVersion: 70400
+	phpVersion: 80400
 	parallel:
 		maximumNumberOfProcesses: 1
 	stubFiles:
