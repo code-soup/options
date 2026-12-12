@@ -241,7 +241,9 @@ class Metabox_Registry {
 		if ( $post ) {
 			$post_manager = $this->manager->get_post_manager();
 			$page_id      = $post_manager->extract_page_id_from_post_name( $post->post_name );
-			$page         = $this->manager->get_page( $page_id );
+			if ( $page_id ) {
+				$page = $this->manager->get_page( $page_id );
+			}
 		}
 
 		// Only add Actions metabox if page doesn't hide it.
