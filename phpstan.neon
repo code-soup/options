@@ -1,0 +1,9 @@
+parameters:
+	level: 5
+	paths:
+		- includes
+	phpVersion: 70400
+	parallel:
+		maximumNumberOfProcesses: 1
+	stubFiles:
+		- vendor/php-stubs/wordpress-stubs/wordpress-stubs.php
