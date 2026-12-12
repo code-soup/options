@@ -369,12 +369,9 @@ class Manager {
 
 		$instance = self::$instances[ $instance_key ];
 
-		// Clear ACF Location static registry for this instance.
-		if ( isset( $instance->integrations['acf'] ) ) {
-			$acf_integration = $instance->integrations['acf'];
-			if ( method_exists( $acf_integration, 'clear_location_registry' ) ) {
-				$acf_integration->clear_location_registry( $instance_key );
-			}
+		$acf_integration = $instance->get_integration( 'acf' );
+		if ( $acf_integration && method_exists( $acf_integration, 'clear_location_registry' ) ) {
+			$acf_integration->clear_location_registry( $instance_key );
 		}
 
 		unset( self::$instances[ $instance_key ] );
@@ -463,9 +460,9 @@ class Manager {
 
 		// Build default post_type and prefix from instance_key with proper formatting.
 		// Post types and prefixes use underscores, not dashes.
-		$normalized_key      = self::sanitize_post_type_value( $this->instance_key );
-		$default_post_type   = self::sanitize_post_type_value( $normalized_key . '_options' );
-		$default_prefix      = self::sanitize_post_type_value( $normalized_key . '_options' );
+		$normalized_key    = self::sanitize_post_type_value( $this->instance_key );
+		$default_post_type = self::sanitize_post_type_value( $normalized_key . '_options' );
+		$default_prefix    = self::sanitize_post_type_value( $normalized_key . '_options' );
 
 		// Merge with defaults.
 		$this->config = array_replace_recursive(
@@ -564,11 +561,11 @@ class Manager {
 	 * @throws \InvalidArgumentException If page ID doesn't exist.
 	 */
 	public function register_metabox( array $args ): void {
-		// Validate page exists
+		// Validate page exists.
 		if ( isset( $args['page'] ) ) {
 			$page_exists = false;
 			foreach ( $this->pages as $page ) {
-				if ( $page->id === sanitize_key( $args['page'] ) ) {
+				if ( sanitize_key( $args['page'] ) === $page->id ) {
 					$page_exists = true;
 					break;
 				}
@@ -776,13 +773,13 @@ class Manager {
 	 * @return string Normalized slug with dashes.
 	 */
 	public static function normalize_slug( string $slug ): string {
-		// Convert to lowercase and sanitize
+		// Convert to lowercase and sanitize.
 		$slug = sanitize_title( $slug );
 
-		// Remove consecutive dashes and underscores
+		// Remove consecutive dashes and underscores.
 		$slug = preg_replace( '/[-_]+/', '-', $slug );
 
-		// Trim dashes from start and end
+		// Trim dashes from start and end.
 		$slug = trim( $slug, '-' );
 
 		return $slug;
@@ -799,18 +796,18 @@ class Manager {
 	 * @param string $value Value to sanitize.
 	 * @return string Sanitized value with only underscores as separators.
 	 */
-	private static function sanitize_post_type_value( string $value ): string {
-		// Convert to lowercase and remove invalid characters
+	public static function sanitize_post_type_value( string $value ): string {
+		// Convert to lowercase and remove invalid characters.
 		$value = strtolower( $value );
 		$value = preg_replace( '/[^a-z0-9_\-]/', '', $value );
 
-		// Replace dashes with underscores
+		// Replace dashes with underscores.
 		$value = str_replace( '-', '_', $value );
 
-		// Remove consecutive underscores
+		// Remove consecutive underscores.
 		$value = preg_replace( '/_+/', '_', $value );
 
-		// Trim underscores from start and end
+		// Trim underscores from start and end.
 		$value = trim( $value, '_' );
 
 		return $value;

@@ -21,4 +21,17 @@ if ( file_exists( $polyfill ) ) {
 }
 
 require_once $root . '/tests/stubs/wp-functions.php';
+require_once $root . '/tests/stubs/wp-functions-extended.php';
+
+$wp_admin_includes = ABSPATH . 'wp-admin/includes';
+if ( ! is_dir( $wp_admin_includes ) ) {
+	mkdir( $wp_admin_includes, 0777, true );
+}
+$list_table_stub = $root . '/tests/stubs/wp-admin/includes/class-wp-list-table.php';
+$list_table_dest = $wp_admin_includes . '/class-wp-list-table.php';
+if ( ! file_exists( $list_table_dest ) ) {
+	copy( $list_table_stub, $list_table_dest );
+}
+
 require_once $root . '/includes/class-autoloader.php';
+require_once $root . '/includes/integrations/integration-interface.php';

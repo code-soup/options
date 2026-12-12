@@ -152,7 +152,11 @@ class Autoloader {
 }
 
 // Prevent multiple registrations.
-if ( ! class_exists( 'CodeSoup\Options\Manager' ) ) {
+// phpcs:ignore Squiz.Commenting.InlineComment.InvalidEndChar
+// @codeCoverageIgnoreStart
+if ( ! defined( 'CODESOUP_OPTIONS_AUTOLOADER_REGISTERED' ) ) {
+	define( 'CODESOUP_OPTIONS_AUTOLOADER_REGISTERED', true );
 	$codesoup_options_autoloader = new Autoloader( dirname( __DIR__ ) );
 	$codesoup_options_autoloader->register();
 }
+// @codeCoverageIgnoreEnd

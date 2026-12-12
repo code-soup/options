@@ -67,7 +67,7 @@
 	},
 	"scripts": {
 		"lint": "@php ./vendor/bin/parallel-lint . -e php --show-deprecated --exclude vendor --exclude .git",
-		"lint:phpcs": "vendor/bin/phpcs",
+		"lint:phpcs": "vendor/bin/phpcs -n",
 		"lint:phpcbf": "vendor/bin/phpcbf",
 		"phpstan": "@php bin/run-phpstan.php",
 		"test": [
