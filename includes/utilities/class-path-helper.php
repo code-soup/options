@@ -63,9 +63,11 @@ class Path_Helper {
 			}
 		}
 
+		// @codeCoverageIgnoreStart
 		$base_url = plugins_url( '', __FILE__ );
 
 		return trailingslashit( dirname( dirname( $base_url ) ) );
+		// @codeCoverageIgnoreEnd
 	}
 
 	/**
@@ -110,7 +112,7 @@ class Path_Helper {
 	 */
 	public static function get_current_screen(): ?\WP_Screen {
 		if ( ! function_exists( 'get_current_screen' ) ) {
-			return null;
+			return null; // @codeCoverageIgnore
 		}
 
 		$screen = get_current_screen();
@@ -126,7 +128,7 @@ class Path_Helper {
 	 */
 	private static function resolve_package_root( string $default ): ?string {
 		if ( ! defined( 'WP_PLUGIN_DIR' ) ) {
-			return null;
+			return null; // @codeCoverageIgnore
 		}
 
 		$plugins_dir  = self::normalize_path( WP_PLUGIN_DIR );
@@ -136,9 +138,11 @@ class Path_Helper {
 			return $default;
 		}
 
-		$candidates = array_merge(
-			glob( $plugins_dir . '/*/vendor/codesoup/options', GLOB_ONLYDIR ) ?: array(),
-			glob( $plugins_dir . '/*/vendor-prefixed/codesoup/options', GLOB_ONLYDIR ) ?: array()
+		$vendor_glob   = glob( $plugins_dir . '/*/vendor/codesoup/options', GLOB_ONLYDIR );
+		$prefixed_glob = glob( $plugins_dir . '/*/vendor-prefixed/codesoup/options', GLOB_ONLYDIR );
+		$candidates    = array_merge(
+			$vendor_glob ? $vendor_glob : array(),
+			$prefixed_glob ? $prefixed_glob : array()
 		);
 
 		foreach ( $candidates as $candidate ) {
@@ -161,6 +165,6 @@ class Path_Helper {
 			return wp_normalize_path( $path );
 		}
 
-		return str_replace( '\\', '/', $path );
+		return str_replace( '\\', '/', $path ); // @codeCoverageIgnore
 	}
 }

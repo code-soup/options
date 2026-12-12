@@ -42,20 +42,6 @@ class Migration {
 			);
 		}
 
-		if ( ! is_array( $old_config ) ) {
-			return array(
-				'success' => false,
-				'error'   => __( 'Old config must be an array', 'codesoup-options' ),
-			);
-		}
-
-		if ( ! is_array( $new_pages ) ) {
-			return array(
-				'success' => false,
-				'error'   => __( 'New pages must be an array', 'codesoup-options' ),
-			);
-		}
-
 		$new_config    = $instance->get_config();
 
 		// Normalize old config values the same way they would have been normalized

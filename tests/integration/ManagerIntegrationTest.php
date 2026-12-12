@@ -23,6 +23,7 @@ final class ManagerIntegrationTest extends \PHPUnit\Framework\TestCase {
 	}
 
 	protected function tearDown(): void {
+		codesoup_test_reset_posts();
 		foreach ( array_keys( Manager::get_all() ) as $instance_key ) {
 			Manager::destroy( $instance_key );
 		}
