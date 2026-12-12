@@ -55,4 +55,50 @@ final class ConfigHelperTest extends TestCase {
 			$logger
 		);
 	}
+
+	public function test_validate_warnings_and_rules(): void {
+		$logger = new Logger( 'test', true );
+		$GLOBALS['codesoup_test_post_type_names'] = array( 'wp_similar_options' => 'wp_similar_options' );
+		Config_Helper::validate(
+			array(
+				'post_type' => 'demo_options',
+				'prefix'    => 'wp_',
+				'menu'      => array(
+					'label'    => 'L',
+					'position' => 5,
+					'icon'     => 'dashicons-admin-generic',
+				),
+				'revisions' => true,
+			),
+			$logger
+		);
+		$this->assertSame( array( 'menu', 'label' ), Config_Helper::get_mapping( 'menu_label' ) );
+		$this->assertNotEmpty( Config_Helper::get_deprecated_keys() );
+	}
+
+	public function test_validate_empty_menu_label(): void {
+		$logger = new Logger( 't', false );
+		$this->expectException( InvalidArgumentException::class );
+		Config_Helper::validate(
+			array(
+				'post_type' => 'x',
+				'prefix'    => 'x_opt',
+				'menu'      => array( 'label' => '' ),
+			),
+			$logger
+		);
+	}
+
+	public function test_validate_position_and_icon_errors(): void {
+		$logger = new Logger( 't', false );
+		$this->expectException( InvalidArgumentException::class );
+		Config_Helper::validate(
+			array(
+				'post_type' => 'x',
+				'prefix'    => 'x_opt',
+				'menu'      => array( 'label' => 'L', 'position' => 'bad' ),
+			),
+			$logger
+		);
+	}
 }

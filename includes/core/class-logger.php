@@ -78,7 +78,9 @@ class Logger {
 	 */
 	public function debug( string $message, array $context = array() ): void {
 		if ( ! defined( 'WP_DEBUG' ) || ! WP_DEBUG ) {
+			// @codeCoverageIgnoreStart
 			return;
+			// @codeCoverageIgnoreEnd
 		}
 		$this->log( 'DEBUG', $message, $context );
 	}
