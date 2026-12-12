@@ -88,6 +88,24 @@ class Form_Handler {
 			);
 		}
 
+		$post = get_post( $post_id );
+		if ( ! $post || $post->post_type !== $this->manager->get_config( 'post_type' ) ) {
+			wp_die(
+				esc_html__( 'Invalid form submission.', 'codesoup-options' ),
+				esc_html__( 'Error', 'codesoup-options' ),
+				array( 'response' => 400 )
+			);
+		}
+
+		$expected_post = $this->manager->get_post_by_page_id( $page_id );
+		if ( ! $expected_post || (int) $expected_post->ID !== $post_id ) {
+			wp_die(
+				esc_html__( 'Invalid form submission.', 'codesoup-options' ),
+				esc_html__( 'Error', 'codesoup-options' ),
+				array( 'response' => 400 )
+			);
+		}
+
 		if ( ! $this->manager->can_edit_page( $post_id ) ) {
 			wp_die(
 				esc_html__( 'You do not have permission to edit this page.', 'codesoup-options' ),
@@ -117,7 +135,28 @@ class Form_Handler {
 
 		$admin_page = $this->manager->get_admin_page();
 		$redirect   = $admin_page->get_tab_url( $page_id );
-		$redirect   = add_query_arg( 'message', 'updated', $redirect );
+
+		// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Public API filter.
+		$message = apply_filters(
+			'codesoup_options_tab_save_message',
+			'updated',
+			$post_id,
+			$page_id,
+			$this->manager
+		);
+
+		if ( is_string( $message ) && '' !== $message ) {
+			$redirect = add_query_arg( 'message', $message, $redirect );
+		}
+
+		// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Public API filter.
+		$redirect = apply_filters(
+			'codesoup_options_tab_save_redirect',
+			$redirect,
+			$post_id,
+			$page_id,
+			$this->manager
+		);
 
 		wp_safe_redirect( $redirect );
 	}
