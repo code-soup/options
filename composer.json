@@ -75,7 +75,8 @@
 		],
 		"test:unit": "phpunit --testsuite unit",
 		"test:integration": "phpunit --testsuite integration",
-		"test:e2e": "@php tests/e2e/scaffold.php"
+		"test:e2e": "@php tests/e2e/scaffold.php",
+		"test:coverage": "php -d pcov.enabled=1 -d pcov.directory=includes vendor/bin/phpunit --coverage-text --colors=never"
 	},
 	"scripts-descriptions": {
 		"lint": "Lint PHP files against parse errors",
