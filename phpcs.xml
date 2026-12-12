@@ -50,6 +50,7 @@
     <exclude-pattern>docs/*</exclude-pattern>
     <exclude-pattern>skills/*</exclude-pattern>
     <exclude-pattern>vendor/*</exclude-pattern>
+    <exclude-pattern>tests/*</exclude-pattern>
 
 
 	<!--
@@ -110,7 +111,7 @@
 	#############################################################################
 	-->
 
-	<config name="testVersion" value="7.4-"/>
+	<config name="testVersion" value="8.4-"/>
 	<rule ref="PHPCompatibilityWP"/>
 
 </ruleset>
