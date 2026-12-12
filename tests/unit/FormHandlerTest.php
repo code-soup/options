@@ -43,11 +43,13 @@ final class FormHandlerTest extends TestCase {
 				'capability' => 'manage_options',
 			)
 		);
-		$post_id = 55;
+		$post_id   = 55;
+		$post_name = $manager->get_post_manager()->get_post_name( 'main' );
 		$GLOBALS['codesoup_test_posts'][ $post_id ] = new WP_Post(
 			array(
 				'ID'        => $post_id,
 				'post_type' => $manager->get_post_type(),
+				'post_name' => $post_name,
 			)
 		);
 		$GLOBALS['codesoup_test_post_meta'][ $post_id ][ \CodeSoup\Options\Manager::META_KEY_CAPABILITY ] = 'manage_options';
@@ -70,5 +72,50 @@ final class FormHandlerTest extends TestCase {
 		$handler = new Form_Handler( $manager );
 		$this->expectException( Codesoup_Test_Exit_Exception::class );
 		$handler->handle_save();
+	}
+
+	public function test_handle_save_tab_save_message_filter(): void {
+		$manager = $this->createManager(
+			'form_filter',
+			array(
+				'ui' => array( 'mode' => 'tabs' ),
+			)
+		);
+		$manager->register_page(
+			array(
+				'id'         => 'main',
+				'title'      => 'Main',
+				'capability' => 'manage_options',
+			)
+		);
+		$post_id   = 77;
+		$post_name = $manager->get_post_manager()->get_post_name( 'main' );
+		$GLOBALS['codesoup_test_posts'][ $post_id ] = new WP_Post(
+			array(
+				'ID'        => $post_id,
+				'post_type' => $manager->get_post_type(),
+				'post_name' => $post_name,
+			)
+		);
+		$GLOBALS['codesoup_test_post_meta'][ $post_id ][ \CodeSoup\Options\Manager::META_KEY_CAPABILITY ] = 'manage_options';
+
+		$_POST['post_ID']      = (string) $post_id;
+		$_POST['instance_key'] = 'form_filter';
+		$_POST['page_id']      = 'main';
+
+		add_filter(
+			'codesoup_options_tab_save_message',
+			static function (): string {
+				return '';
+			}
+		);
+
+		$handler = new Form_Handler( $manager );
+		try {
+			$handler->handle_save();
+			$this->fail( 'Expected redirect exception' );
+		} catch ( Codesoup_Test_Exit_Exception $e ) {
+			$this->assertStringNotContainsString( 'message=', $GLOBALS['codesoup_test_redirect_url'] ?? '' );
+		}
 	}
 }

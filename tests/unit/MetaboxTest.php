@@ -18,6 +18,7 @@ final class MetaboxTest extends TestCase {
 	private string $template;
 
 	protected function setUp(): void {
+		$GLOBALS['codesoup_test_meta_boxes'] = array();
 		$this->template = sys_get_temp_dir() . '/codesoup-metabox-' . uniqid() . '.php';
 		file_put_contents( $this->template, '<?php echo "metabox";' );
 	}
@@ -43,8 +44,21 @@ final class MetaboxTest extends TestCase {
 		);
 
 		$this->assertSame( 'general', $metabox->page );
-		$metabox->register( 'box_id', 'cs_options' );
+		$metabox->register(
+			'box_id',
+			'cs_options',
+			array(
+				'__tab' => 'general',
+				'post'  => new \WP_Post( array( 'ID' => 1 ) ),
+			)
+		);
 		$this->assertNotEmpty( $GLOBALS['codesoup_test_meta_boxes'] );
+		$last_box = end( $GLOBALS['codesoup_test_meta_boxes'] );
+		$callback = is_array( $last_box ) ? ( $last_box['callback'] ?? null ) : null;
+		$this->assertIsCallable( $callback );
+		ob_start();
+		$callback( new \WP_Post( array( 'ID' => 1 ) ) );
+		$this->assertSame( 'metabox', ob_get_clean() );
 	}
 
 	public function test_validation_errors(): void {
