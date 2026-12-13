@@ -31,6 +31,19 @@ final class PageTest extends TestCase {
 		$this->assertSame( 'manage_options', $page->capability );
 		$this->assertSame( 'Desc', $page->description );
 		$this->assertTrue( $page->hide_save_button );
+		$this->assertFalse( $page->encrypt_at_rest );
+	}
+
+	public function test_encrypt_at_rest_coerces_to_bool(): void {
+		$page = new Page(
+			array(
+				'id'              => 'secure',
+				'title'           => 'Secure',
+				'capability'      => 'manage_options',
+				'encrypt_at_rest' => '1',
+			)
+		);
+		$this->assertTrue( $page->encrypt_at_rest );
 	}
 
 	public function test_construct_requires_id_title_capability(): void {
