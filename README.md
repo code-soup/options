@@ -1,6 +1,6 @@
 # CodeSoup Options
 
-**Version 1.2.2** - WordPress options manager using custom post types with built-in ACF integration.
+**Version 1.3.0** - WordPress options manager using custom post types with built-in ACF integration.
 
 Manage WordPress options using custom post types instead of the wp_options table. Includes built-in Advanced Custom Fields integration and can be extended to use with any field framework (CMB2, MetaBox.io, Carbon Fields) or native metaboxes.
 
@@ -17,10 +17,11 @@ Manage WordPress options using custom post types instead of the wp_options table
 - **CodeSoup Metabox Schema** - Designed to work with [CodeSoup Metabox Schema](https://github.com/code-soup/metabox-schema) for declarative form generation
 - **Extensible** - Can be extended to use with CMB2, MetaBox.io, Carbon Fields, or native metaboxes
 - **Two UI Modes** - Choose between traditional pages mode or tabbed interface
+- **At-rest encryption (native)** - Optional per-page `encrypt_at_rest` for native metabox / metabox-schema flows (see [API](docs/api.md))
 
 ## Requirements
 
-- PHP >= 7.4
+- PHP >= 8.4
 - WordPress >= 6.0
 - Optional: ACF, CMB2, MetaBox.io, or Carbon Fields
 
@@ -32,9 +33,11 @@ Manage WordPress options using custom post types instead of the wp_options table
 composer require codesoup/options
 ```
 
+Use Packagist, release tags, or the `master` branch (runtime library tree).
+
 ### As WordPress Plugin
 
-**Production branch (plugin files only, no dev tooling):** clone or download the [`production`](https://github.com/code-soup/options/tree/production) branch, or run the [production deploy workflow](docs/wordpress-plugin-deploy.md) after merging to `master`.
+**Production branch (plugin files only, no dev tooling):** clone or download the [`production`](https://github.com/code-soup/options/tree/production) branch. To rebuild `production` from this repo, run the [production deploy workflow](docs/wordpress-plugin-deploy.md) from the **`develop`** branch (workflows are not on slim `master`).
 
 1. Download and extract to `wp-content/plugins/codesoup-options`
 2. Activate the plugin
@@ -166,6 +169,10 @@ Manager::create(
 ```
 
 **Note:** The old flat configuration structure triggers deprecation warnings. See [Migration Guide](docs/migration-v1.1.md) to upgrade.
+
+## Contributing
+
+Day-to-day development targets **`develop`** (`master` is runtime-only for Composer consumers and release promotion). Check out `develop`, run `composer install`, then the quality gates: `composer lint`, `composer lint:phpcs`, `composer phpstan`, and `composer test`.
 
 ## License
 
