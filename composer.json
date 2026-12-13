@@ -32,14 +32,14 @@
 		]
 	},
 	"require": {
-		"php": ">=8.4.0"
+		"php": ">=8.2.0"
 	},
 	"suggest": {
 		"advanced-custom-fields/advanced-custom-fields-pro": "Optional: Enables ACF location rules and field group management."
 	},
 	"config": {
 		"platform": {
-			"php": "8.4.0"
+			"php": "8.2.0"
 		},
 		"allow-plugins": {
 			"composer/installers": true

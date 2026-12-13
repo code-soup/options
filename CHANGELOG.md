@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+### Changed
+
+- Minimum PHP version is **8.2** (project requirement; 1.3.0 release notes below incorrectly listed 8.4)
+
 ## [1.3.0] - 2026-12-13
 
 ### Added
