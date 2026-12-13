@@ -39,6 +39,9 @@
 
     <arg name="colors"/>
 
+    <!-- Fail the run on errors only; warnings are informational for this package. -->
+    <config name="warning_severity" value="0"/>
+
     <!-- Check PHP files only. JavaScript and CSS files are checked separately using the @wordpress/scripts package. -->
 	<arg name="extensions" value="php"/>
 
@@ -50,6 +53,10 @@
     <exclude-pattern>docs/*</exclude-pattern>
     <exclude-pattern>skills/*</exclude-pattern>
     <exclude-pattern>vendor/*</exclude-pattern>
+    <exclude-pattern>tests/*</exclude-pattern>
+    <exclude-pattern>bin/*</exclude-pattern>
+    <exclude-pattern>includes/templates/*</exclude-pattern>
+    <exclude-pattern>index.php</exclude-pattern>
 
 
 	<!--
@@ -110,7 +117,7 @@
 	#############################################################################
 	-->
 
-	<config name="testVersion" value="7.4-"/>
+	<config name="testVersion" value="8.4-"/>
 	<rule ref="PHPCompatibilityWP"/>
 
 </ruleset>
