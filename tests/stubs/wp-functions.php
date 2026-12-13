@@ -294,6 +294,7 @@ function codesoup_test_reset_posts(): void {
 	$GLOBALS['codesoup_test_screen']          = null;
 	$GLOBALS['codesoup_test_get_posts']       = array();
 	$GLOBALS['codesoup_test_wpdb_update_fail'] = false;
+	$GLOBALS['codesoup_test_salts']            = array();
 	$GLOBALS['pagenow']                       = 'index.php';
 	$_GET                                     = array();
 	$_POST                                    = array();

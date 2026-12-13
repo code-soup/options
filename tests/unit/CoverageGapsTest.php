@@ -230,18 +230,6 @@ final class CoverageGapsTest extends TestCase {
 
 	public function test_manager_save_and_private_helpers(): void {
 		$manager = $this->createManager( 'mgr_gap' );
-		$post_id = 4;
-		$GLOBALS['codesoup_test_posts'][ $post_id ] = new WP_Post(
-			array(
-				'ID'        => $post_id,
-				'post_type' => $manager->get_post_type(),
-			)
-		);
-		$GLOBALS['codesoup_test_post_meta'][ $post_id ][ Manager::META_KEY_CAPABILITY ] = 'manage_options';
-		$GLOBALS['codesoup_test_wpdb_update_fail'] = true;
-		$this->assertInstanceOf( \WP_Error::class, $manager->save_options( array( 'post_id' => $post_id, 'nonce' => 'n', 'data' => array( 'k' => 1 ) ) ) );
-		unset( $GLOBALS['codesoup_test_wpdb_update_fail'] );
-
 		$manager->register_pages(
 			array(
 				array(
@@ -251,6 +239,18 @@ final class CoverageGapsTest extends TestCase {
 				),
 			)
 		);
+		$post_id = 4;
+		$GLOBALS['codesoup_test_posts'][ $post_id ] = new WP_Post(
+			array(
+				'ID'        => $post_id,
+				'post_type' => $manager->get_post_type(),
+				'post_name' => $manager->get_post_manager()->get_post_name( 'a' ),
+			)
+		);
+		$GLOBALS['codesoup_test_post_meta'][ $post_id ][ Manager::META_KEY_CAPABILITY ] = 'manage_options';
+		$GLOBALS['codesoup_test_wpdb_update_fail'] = true;
+		$this->assertInstanceOf( \WP_Error::class, $manager->save_options( array( 'post_id' => $post_id, 'nonce' => 'n', 'data' => array( 'k' => 1 ) ) ) );
+		unset( $GLOBALS['codesoup_test_wpdb_update_fail'] );
 		$this->expectException( InvalidArgumentException::class );
 		$manager->register_pages( array( 'not-array' ) );
 
