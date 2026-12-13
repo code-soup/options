@@ -37,5 +37,5 @@ final class Plugin_Metadata {
 	/**
 	 * Minimum PHP version.
 	 */
-	public const PHP_REQUIRED = '8.4';
+	public const PHP_REQUIRED = '8.2';
 }

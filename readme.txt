@@ -3,7 +3,7 @@ Contributors: codesoup
 Tags: options, settings, custom post type, acf, metabox, admin
 Requires at least: 6.0
 Tested up to: 7.1
-Requires PHP: 8.4
+Requires PHP: 8.2
 Stable tag: 1.3.0
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
@@ -47,7 +47,7 @@ No. ACF integration is enabled by default but can be disabled in configuration.
 * `Content_Cipher` utility and encryption-related hooks (see project documentation)
 * Tabs mode save button fix when page configuration loads successfully
 * Asset URL fixes for standalone, PHP-Scoper, and Composer vendor installs
-* Plugin metadata and admin asset versions aligned with release; minimum PHP 8.4
+* Plugin metadata and admin asset versions aligned with release (minimum PHP is 8.2; see project requirement)
 
 = 1.2.2 =
 * `hide_save_button` page configuration
@@ -58,4 +58,4 @@ See [CHANGELOG.md](https://github.com/code-soup/codesoup-options/blob/master/CHA
 == Upgrade Notice ==
 
 = 1.3.0 =
-Requires PHP 8.4. Recommended update for encryption support, tabbed UI save behavior, and asset loading in Composer or scoped installs.
+Requires PHP 8.2. Recommended update for encryption support, tabbed UI save behavior, and asset loading in Composer or scoped installs.
