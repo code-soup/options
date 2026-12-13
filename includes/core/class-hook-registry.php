@@ -110,7 +110,7 @@ class Hook_Registry {
 		$config        = $this->manager->get_config();
 
 		if ( ! empty( $config['menu']['parent'] ) ) {
-			add_submenu_page(
+			$hook = add_submenu_page(
 				$config['menu']['parent'],
 				$config['menu']['label'],
 				$config['menu']['label'],
@@ -119,7 +119,7 @@ class Hook_Registry {
 				$menu_callback
 			);
 		} else {
-			add_menu_page(
+			$hook = add_menu_page(
 				$config['menu']['label'],
 				$config['menu']['label'],
 				$min_capability,
@@ -128,6 +128,10 @@ class Hook_Registry {
 				$config['menu']['icon'],
 				$config['menu']['position']
 			);
+		}
+
+		if ( is_string( $hook ) && '' !== $hook ) {
+			$this->manager->set_admin_menu_hook( $hook );
 		}
 	}
 

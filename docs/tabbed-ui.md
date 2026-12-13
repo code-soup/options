@@ -287,6 +287,7 @@ add_action('admin_enqueue_scripts', function() {
 
 ## See Also
 
+- [Admin screen ID and `menu.parent`](admin-screen-id.md) — keep metabox and tab screen IDs aligned with WordPress
 - [Native Metaboxes](native.md)
 - [API Reference](api.md)
 - [Examples](examples/)
