@@ -5,6 +5,10 @@
  * This file demonstrates how to register ACF Options pages as submenus
  * under existing WordPress admin menus.
  *
+ * `menu.parent` controls menu placement only. Metabox and tab screen IDs come
+ * from WordPress (`WP_Screen->id` / the hook suffix from menu registration),
+ * not from hand-built `{parent}_page_{slug}` strings. See docs/admin-screen-id.md.
+ *
  * @package CodeSoup\Options
  */
 

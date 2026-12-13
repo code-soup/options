@@ -32,6 +32,30 @@ final class HookRegistryTest extends TestCase {
 		parent::tearDown();
 	}
 
+	public function test_register_admin_menu_stores_hook_suffix_on_manager(): void {
+		$manager = $this->createManager(
+			'hook_suffix',
+			array(
+				'menu' => array(
+					'label'  => 'Nested',
+					'parent' => 'tools.php',
+				),
+			)
+		);
+		$manager->register_page(
+			array(
+				'id'         => 'main',
+				'title'      => 'Main',
+				'capability' => 'manage_options',
+			)
+		);
+		$registry = new Hook_Registry( $manager );
+		$registry->register_admin_menu();
+
+		$expected = 'tools.php_page_' . $manager->get_menu_slug();
+		$this->assertSame( $expected, $manager->get_admin_menu_hook() );
+	}
+
 	public function test_redirect_and_admin_menu(): void {
 		$manager = $this->createManager( 'hooks' );
 		$manager->register_page(

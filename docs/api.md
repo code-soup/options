@@ -302,6 +302,7 @@ Manager::create(
 - When `menu.parent` is set, `menu.icon` and `menu.position` are ignored
 - User must have capability for at least one page to see the menu
 - See `docs/examples/submenu-usage.php` for complete examples
+- `menu.parent` is the `add_submenu_page()` parent slug, not necessarily the prefix in `WP_Screen->id`; see [Admin screen ID](admin-screen-id.md)
 
 ---
 
