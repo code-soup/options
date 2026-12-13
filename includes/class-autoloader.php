@@ -113,6 +113,7 @@ class Autoloader {
 			'Security_Helper'     => 'utilities/Security_Helper',
 			'Migration'           => 'utilities/Migration',
 			'Plugin_Metadata'     => 'utilities/Plugin_Metadata',
+			'Content_Cipher'      => 'utilities/Content_Cipher',
 		);
 
 		if ( isset( $class_mapping[ $relative_class ] ) ) {
@@ -153,7 +154,11 @@ class Autoloader {
 }
 
 // Prevent multiple registrations.
-if ( ! class_exists( 'CodeSoup\Options\Manager' ) ) {
+// phpcs:ignore Squiz.Commenting.InlineComment.InvalidEndChar
+// @codeCoverageIgnoreStart
+if ( ! defined( 'CODESOUP_OPTIONS_AUTOLOADER_REGISTERED' ) ) {
+	define( 'CODESOUP_OPTIONS_AUTOLOADER_REGISTERED', true );
 	$codesoup_options_autoloader = new Autoloader( dirname( __DIR__ ) );
 	$codesoup_options_autoloader->register();
 }
+// @codeCoverageIgnoreEnd

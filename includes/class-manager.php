@@ -301,6 +301,17 @@ class Manager {
 				);
 			}
 
+			$page_id = $this->resolve_page_id_for_post( $post );
+			if ( null === $page_id ) {
+				throw new \InvalidArgumentException(
+					sprintf(
+						/* translators: %d: post ID */
+						__( 'Could not resolve options page for post %d.', 'codesoup-options' ),
+						$post_id
+					)
+				);
+			}
+
 			if ( ! $this->is_post_save_allowed( $post_id ) ) {
 				throw new \InvalidArgumentException(
 					sprintf(
@@ -311,7 +322,34 @@ class Manager {
 				);
 			}
 
-			$serialized = maybe_serialize( $data );
+			/**
+			 * Filter option data before serialize and persistence.
+			 *
+			 * @param array   $data    Options array.
+			 * @param string  $page_id Page identifier.
+			 * @param int     $post_id Post ID.
+			 * @param Manager $manager Manager instance.
+			 */
+			$data = apply_filters( 'codesoup_options_before_save', $data, $page_id, $post_id, $this );
+			if ( ! is_array( $data ) ) {
+				throw new \InvalidArgumentException(
+					__( 'codesoup_options_before_save must return an array.', 'codesoup-options' )
+				);
+			}
+
+			$serialized   = maybe_serialize( $data );
+			$post_content = $serialized;
+			$encrypted    = false;
+
+			if ( $this->is_encryption_enabled_for_page( $page_id ) ) {
+				Content_Cipher::maybe_persist_site_encryption_key();
+				$post_content = Content_Cipher::encrypt_for_storage(
+					$serialized,
+					$this->instance_key,
+					$page_id
+				);
+				$encrypted    = true;
+			}
 
 			// Use direct database update to avoid triggering save_post hooks
 			// which would cause infinite loops when called from save_post.
@@ -321,7 +359,7 @@ class Manager {
 			$result = $wpdb->update(
 				$wpdb->posts,
 				array(
-					'post_content' => $serialized,
+					'post_content' => $post_content,
 				),
 				array(
 					'ID' => $post_id,
@@ -346,6 +384,17 @@ class Manager {
 
 			// Clear post cache to ensure fresh data on next read.
 			clean_post_cache( $post_id );
+
+			if ( $encrypted ) {
+				/**
+				 * Fires after an encrypted post_content blob was saved (no secret values in args).
+				 *
+				 * @param string  $page_id Page identifier.
+				 * @param int     $post_id Post ID.
+				 * @param Manager $manager Manager instance.
+				 */
+				do_action( 'codesoup_options_encrypted_save', $page_id, $post_id, $this );
+			}
 
 			return true;
 		} catch ( \Exception $e ) {
@@ -381,7 +430,10 @@ class Manager {
 
 		$instance = self::$instances[ $instance_key ];
 
-		Location::unregister_instance( $instance_key );
+		$acf_integration = $instance->get_integration( 'acf' );
+		if ( $acf_integration && method_exists( $acf_integration, 'clear_location_registry' ) ) {
+			$acf_integration->clear_location_registry( $instance_key );
+		}
 
 		unset( self::$instances[ $instance_key ] );
 		return true;
@@ -426,13 +478,19 @@ class Manager {
 			// Use Post_Manager to generate consistent post names.
 			$post_name = $post_manager->get_post_name( $page->id );
 
+			$values = $instance->get_options( $page->id );
+			if ( $page->encrypt_at_rest && $instance->is_native_encryption_available() ) {
+				$values = array( '_redacted' => '[encrypted at rest]' );
+			}
+
 			$page_data = array(
-				'id'          => $page->id,
-				'title'       => $page->title,
-				'capability'  => $page->capability,
-				'description' => $page->description,
-				'post_name'   => $post_name,
-				'values'      => $instance->get_options( $page->id ),
+				'id'               => $page->id,
+				'title'            => $page->title,
+				'capability'       => $page->capability,
+				'description'      => $page->description,
+				'encrypt_at_rest'  => $page->encrypt_at_rest,
+				'post_name'        => $post_name,
+				'values'           => $values,
 			);
 
 			$debug_info['pages'][] = $page_data;
@@ -469,9 +527,9 @@ class Manager {
 
 		// Build default post_type and prefix from instance_key with proper formatting.
 		// Post types and prefixes use underscores, not dashes.
-		$normalized_key      = self::sanitize_post_type_value( $this->instance_key );
-		$default_post_type   = self::sanitize_post_type_value( $normalized_key . '_options' );
-		$default_prefix      = self::sanitize_post_type_value( $normalized_key . '_options' );
+		$normalized_key    = self::sanitize_post_type_value( $this->instance_key );
+		$default_post_type = self::sanitize_post_type_value( $normalized_key . '_options' );
+		$default_prefix    = self::sanitize_post_type_value( $normalized_key . '_options' );
 
 		// Merge with defaults.
 		$this->config = array_replace_recursive(
@@ -570,11 +628,11 @@ class Manager {
 	 * @throws \InvalidArgumentException If page ID doesn't exist.
 	 */
 	public function register_metabox( array $args ): void {
-		// Validate page exists
+		// Validate page exists.
 		if ( isset( $args['page'] ) ) {
 			$page_exists = false;
 			foreach ( $this->pages as $page ) {
-				if ( $page->id === sanitize_key( $args['page'] ) ) {
+				if ( sanitize_key( $args['page'] ) === $page->id ) {
 					$page_exists = true;
 					break;
 				}
@@ -737,15 +795,124 @@ class Manager {
 
 		$content = $post->post_content;
 
-		if ( empty( $content ) ) {
+		if ( '' === $content ) {
 			return array();
 		}
 
-		// Use maybe_unserialize for safety.
-		$options = maybe_unserialize( $content );
-		$options = is_array( $options ) ? $options : array();
+		$options = $this->decode_options_from_post_content( $content, $page_id, (int) $post->ID );
 
-		return $options;
+		/**
+		 * Filter options after decrypt/unserialize.
+		 *
+		 * @param array   $options Options array.
+		 * @param string  $page_id Page identifier.
+		 * @param int     $post_id Post ID.
+		 * @param Manager $manager Manager instance.
+		 */
+		$options = apply_filters( 'codesoup_options_after_read', $options, $page_id, (int) $post->ID, $this );
+
+		return is_array( $options ) ? $options : array();
+	}
+
+	/**
+	 * Whether native post_content encryption is available for this manager instance.
+	 *
+	 * Disabled when any integration (e.g. ACF) is active — ACF mirrors plaintext to post_content and stores secrets in meta.
+	 *
+	 * @return bool
+	 */
+	public function is_native_encryption_available(): bool {
+		return ! Integration_Manager::has_active_integrations( $this->config['integrations'] );
+	}
+
+	/**
+	 * Whether at-rest encryption is enabled for a registered page.
+	 *
+	 * @param string $page_id Page identifier.
+	 * @return bool
+	 */
+	public function is_encryption_enabled_for_page( string $page_id ): bool {
+		if ( ! $this->is_native_encryption_available() ) {
+			return false;
+		}
+
+		$page = $this->get_page( $page_id );
+		$flag = $page ? $page->encrypt_at_rest : false;
+
+		/**
+		 * Override per-page encryption without redeploying registration code.
+		 *
+		 * @param bool    $enabled  Encryption flag from page registration.
+		 * @param string  $page_id  Page identifier.
+		 * @param Manager $manager  Manager instance.
+		 */
+		return (bool) apply_filters( 'codesoup_options_encryption_enabled', $flag, $page_id, $this );
+	}
+
+	/**
+	 * Resolve registered page ID from an options post.
+	 *
+	 * @param \WP_Post $post Post object.
+	 * @return string|null Page ID or null.
+	 */
+	public function resolve_page_id_for_post( \WP_Post $post ): ?string {
+		foreach ( $this->pages as $page ) {
+			if ( $this->post_manager->get_post_name( $page->id ) === $post->post_name ) {
+				return $page->id;
+			}
+		}
+
+		$extracted = $this->post_manager->extract_page_id_from_post_name( $post->post_name );
+		if ( null === $extracted ) {
+			return null;
+		}
+
+		foreach ( $this->pages as $page ) {
+			if ( self::normalize_slug( $page->id ) === $extracted ) {
+				return $page->id;
+			}
+		}
+
+		return sanitize_key( $extracted );
+	}
+
+	/**
+	 * Decode post_content into an options array (decrypt whole blob when CSOPTv1 envelope present).
+	 *
+	 * @param string $content Raw post_content.
+	 * @param string $page_id Page identifier.
+	 * @param int    $post_id Post ID.
+	 * @return array
+	 */
+	private function decode_options_from_post_content( string $content, string $page_id, int $post_id ): array {
+		$serialized = $content;
+
+		if ( Content_Cipher::is_encrypted( $content ) ) {
+			$decrypted = Content_Cipher::decrypt_from_storage( $content, $this->instance_key, $page_id );
+			if ( false === $decrypted ) {
+				$this->logger->error(
+					sprintf(
+						'Failed to decrypt options for page %s (post %d).',
+						$page_id,
+						$post_id
+					)
+				);
+				return array();
+			}
+			$serialized = $decrypted;
+
+			/**
+			 * Fires after a post_content blob was decrypted (no secret values in args).
+			 *
+			 * @param string  $page_id Page identifier.
+			 * @param int     $post_id Post ID.
+			 * @param Manager $manager Manager instance.
+			 */
+			do_action( 'codesoup_options_decrypted_read', $page_id, $post_id, $this );
+		}
+
+		$options = maybe_unserialize( $serialized );
+		return is_array( $options ) ? $options : array();
 	}
 
 	/**
@@ -782,13 +949,13 @@ class Manager {
 	 * @return string Normalized slug with dashes.
 	 */
 	public static function normalize_slug( string $slug ): string {
-		// Convert to lowercase and sanitize
+		// Convert to lowercase and sanitize.
 		$slug = sanitize_title( $slug );
 
-		// Remove consecutive dashes and underscores
+		// Remove consecutive dashes and underscores.
 		$slug = preg_replace( '/[-_]+/', '-', $slug );
 
-		// Trim dashes from start and end
+		// Trim dashes from start and end.
 		$slug = trim( $slug, '-' );
 
 		return $slug;
@@ -805,18 +972,18 @@ class Manager {
 	 * @param string $value Value to sanitize.
 	 * @return string Sanitized value with only underscores as separators.
 	 */
-	private static function sanitize_post_type_value( string $value ): string {
-		// Convert to lowercase and remove invalid characters
+	public static function sanitize_post_type_value( string $value ): string {
+		// Convert to lowercase and remove invalid characters.
 		$value = strtolower( $value );
 		$value = preg_replace( '/[^a-z0-9_\-]/', '', $value );
 
-		// Replace dashes with underscores
+		// Replace dashes with underscores.
 		$value = str_replace( '-', '_', $value );
 
-		// Remove consecutive underscores
+		// Remove consecutive underscores.
 		$value = preg_replace( '/_+/', '_', $value );
 
-		// Trim underscores from start and end
+		// Trim underscores from start and end.
 		$value = trim( $value, '_' );
 
 		return $value;
