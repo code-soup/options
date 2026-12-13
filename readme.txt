@@ -4,7 +4,7 @@ Tags: options, settings, custom post type, acf, metabox, admin
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 8.2
-Stable tag: 1.3.0
+Stable tag: 1.3.1
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -43,6 +43,9 @@ No. ACF integration is enabled by default but can be disabled in configuration.
 
 == Changelog ==
 
+= 1.3.1 =
+* PHP 8.2 minimum across composer, headers, and readmes (corrects 1.3.0 docs/metadata that listed 8.4)
+
 = 1.3.0 =
 * Per-page `encrypt_at_rest` for native post_content encryption (libsodium)
 * Asset URL fixes for standalone and Composer vendor installs
@@ -55,6 +58,9 @@ No. ACF integration is enabled by default but can be disabled in configuration.
 See [CHANGELOG.md](https://github.com/code-soup/codesoup-options/blob/master/CHANGELOG.md) for full history.
 
 == Upgrade Notice ==
+
+= 1.3.1 =
+Requires PHP 8.2. Use this release if you need consistent 8.2 requirement metadata after `v1.3.0`.
 
 = 1.3.0 =
 Requires PHP 8.2. Recommended update for encryption support, tabbed UI save behavior, and asset loading in Composer or scoped installs.
