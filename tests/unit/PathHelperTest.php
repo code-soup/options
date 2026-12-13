@@ -62,6 +62,35 @@ final class PathHelperTest extends TestCase {
 		);
 	}
 
+	public function test_get_admin_screen_id_prefers_registered_hook_over_config_parent(): void {
+		$slug            = 'codesoup-options-nested';
+		$wrong_parent    = 'ziploy-pro-dashboard';
+		$registered_hook = 'ziploy-pro_page_' . $slug;
+
+		unset( $_GET['page'] );
+		$GLOBALS['codesoup_test_screen'] = null;
+
+		$this->assertSame(
+			$registered_hook,
+			Path_Helper::get_admin_screen_id( $slug, $wrong_parent, $registered_hook )
+		);
+	}
+
+	public function test_get_admin_screen_id_registered_hook_fallback_on_matching_page_without_screen(): void {
+		$slug            = 'codesoup-options-tabs';
+		$registered_hook = 'tools.php_page_' . $slug;
+
+		$_GET['page']                      = $slug;
+		$GLOBALS['codesoup_test_screen'] = null;
+
+		$this->assertSame(
+			$registered_hook,
+			Path_Helper::get_admin_screen_id( $slug, 'tools.php', $registered_hook )
+		);
+
+		unset( $_GET['page'] );
+	}
+
 	public function test_normalize_path_and_vendor_detection_via_reflection(): void {
 		$reflection = new ReflectionClass( Path_Helper::class );
 		$normalize  = $reflection->getMethod( 'normalize_path' );

@@ -106,6 +106,13 @@ class Manager {
 	private bool $hooks_registered = false;
 
 	/**
+	 * Hook suffix returned by add_menu_page / add_submenu_page (equals WP_Screen->id on that page).
+	 *
+	 * @var string|null
+	 */
+	private ?string $admin_menu_hook = null;
+
+	/**
 	 * Page creation errors
 	 *
 	 * @var array
@@ -776,7 +783,26 @@ class Manager {
 		}
 	}
 
+	/**
+	 * Admin menu hook suffix from WordPress menu registration.
+	 *
+	 * Matches WP_Screen->id when viewing the registered options admin page.
+	 *
+	 * @return string|null
+	 */
+	public function get_admin_menu_hook(): ?string {
+		return $this->admin_menu_hook;
+	}
 
+	/**
+	 * Store admin menu hook suffix from add_menu_page / add_submenu_page.
+	 *
+	 * @param string $hook Hook suffix.
+	 * @return void
+	 */
+	public function set_admin_menu_hook( string $hook ): void {
+		$this->admin_menu_hook = $hook;
+	}
 
 	/**
 	 * Get options by page ID (instance method)

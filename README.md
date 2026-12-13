@@ -112,6 +112,7 @@ $logo = Manager::get( 'theme_settings' )->get_option( 'general', 'site_logo' );
 ## Documentation
 
 - **[Examples](docs/examples/)** - Working code examples
+- **[Admin screen ID](docs/admin-screen-id.md)** - `menu.parent` vs WordPress `WP_Screen->id` (submenus and tabs)
 - **[Tabbed UI](docs/tabbed-ui.md)** - Modern tabbed interface
 - **[Native Metaboxes](docs/native.md)** - Using without any framework
 - **[ACF Integration](docs/acf.md)** - Using with Advanced Custom Fields
@@ -135,7 +136,7 @@ Manager::create(
 		'revisions'      => true,
 		'debug'          => false,
 
-		// Menu configuration
+		// Menu configuration (see docs/admin-screen-id.md for parent vs screen ID)
 		'menu'           => array(
 			'label'    => 'Settings',
 			'icon'     => 'dashicons-admin-settings',
