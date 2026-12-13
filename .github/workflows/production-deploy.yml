@@ -1,7 +1,7 @@
 # Build a WordPress-plugin-only tree and push to the production branch.
 # Uses https://github.com/code-soup/wp-plugin-production-deploy
 #
-# Source: master (development)
+# Source: develop (integration tree; workflows are not on slim master)
 # Target: production (runtime files for zip / direct plugin install)
 
 name: WordPress plugin production deploy
@@ -10,7 +10,7 @@ on:
   workflow_dispatch:
   push:
     branches:
-      - master
+      - develop
 
 permissions:
   contents: write
@@ -26,7 +26,7 @@ jobs:
       - name: Checkout source branch
         uses: actions/checkout@v4
         with:
-          ref: master
+          ref: develop
           fetch-depth: 0
 
       - name: WordPress Plugin Production Deploy
