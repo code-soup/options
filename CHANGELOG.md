@@ -2,18 +2,22 @@
 
 ## [Unreleased]
 
+## [1.3.0] - 2026-12-13
+
 ### Added
 
 - Per-page `encrypt_at_rest` for native `post_content` blob encryption (`CSOPTv1` envelope, libsodium secretbox) via `Manager::save_options()` / `get_options()`
-- `Content_Cipher` utility, encryption-related filters and actions (see `docs/filters-hooks.md`)
-
-## [1.3.0] - 2026-09-27
+- `Content_Cipher` utility and encryption-related WordPress filters and actions
 
 ### Fixed
 
 - Tabs mode save button not shown when page configuration loads successfully (inverted condition in tab form template)
 - Asset URL generation for PHP-Scoper compatibility (standalone plugin + vendor package)
 - Dual-mode URL resolution with automatic fallback
+
+### Changed
+
+- Minimum PHP version is **8.4** (aligned with `composer.json`)
 
 ## [1.2.2] - 2026-07-06
 
@@ -64,7 +68,7 @@
 
 ### Migration
 
-See [docs/migration-v1.1.md](docs/migration-v1.1.md) for upgrade guide. Existing code will continue to work but will show deprecation warnings until migrated.
+See the migration guide on the `develop` branch for the v1.1 upgrade path. Existing code will continue to work but will show deprecation warnings until migrated.
 
 ## [1.0.1] - 2026-03-01
 
