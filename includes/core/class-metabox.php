@@ -150,13 +150,14 @@ class Metabox {
 	/**
 	 * Register the metabox with WordPress
 	 *
-	 * @param string $id Metabox ID.
-	 * @param string $post_type Post type to register metabox for.
+	 * @param string $id          Metabox ID.
+	 * @param string $post_type   Post type to register metabox for.
+	 * @param array  $runtime_args Optional. Runtime args merged over registered template args (e.g. post, page tab).
 	 * @return void
 	 */
-	public function register( string $id, string $post_type ): void {
+	public function register( string $id, string $post_type, array $runtime_args = array() ): void {
 		$path = $this->path;
-		$args = $this->args;
+		$args = array_merge( $this->args, $runtime_args );
 
 		add_meta_box(
 			$id,

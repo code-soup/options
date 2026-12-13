@@ -2,7 +2,12 @@
 
 ## [Unreleased]
 
-## [1.3.0] - 2026-09-27
+## [1.3.0] - 2026-12-13
+
+### Added
+
+- Per-page `encrypt_at_rest` for native `post_content` blob encryption (`CSOPTv1` envelope, libsodium secretbox) via `Manager::save_options()` / `get_options()`
+- `Content_Cipher` utility, encryption-related filters and actions (see `docs/filters-hooks.md`)
 
 ### Changed
 

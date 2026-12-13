@@ -18,7 +18,7 @@ defined( 'ABSPATH' ) || die;
  * Version:           1.3.0
  * Requires at least: 6.0
  * Tested up to:      7.1
- * Requires PHP:      7.4
+ * Requires PHP:      8.4
  * Author:            Code Soup
  * Author URI:        https://www.codesoup.co
  * License:           GPL-3.0+
