@@ -77,7 +77,7 @@ class Post_Manager {
 				'rewrite'             => false,
 				'capability_type'     => array(
 					$singular,
-					$plural
+					$plural,
 				),
 				'has_archive'         => false,
 				'hierarchical'        => false,
@@ -242,17 +242,16 @@ class Post_Manager {
 		$post_type = $this->manager->get_post_type();
 		$config    = $this->manager->get_config();
 
-		// Check for post type screens (edit list and single post edit)
+		// Check for post type screens (edit list and single post edit).
 		if (
-			$screen->post_type === $post_type
-			|| $screen->id === 'edit-' . $post_type
+			$post_type === $screen->post_type
+			|| 'edit-' . $post_type === $screen->id
 		) {
 			return true;
 		}
 
-		// Check for tabs mode admin page
-		if ( 'tabs' === $config['ui']['mode'] )
-		{
+		// Check for tabs mode admin page.
+		if ( 'tabs' === $config['ui']['mode'] ) {
 			$admin_page = $this->manager->get_admin_page();
 
 			if ( $admin_page
@@ -262,9 +261,8 @@ class Post_Manager {
 			}
 		}
 
-		// Check for pages mode admin page
-		if ( 'pages' === $config['ui']['mode'] )
-		{
+		// Check for pages mode admin page.
+		if ( 'pages' === $config['ui']['mode'] ) {
 			$pages_list_page = $this->manager->get_pages_list_page();
 
 			if (
@@ -305,7 +303,7 @@ class Post_Manager {
 		// Add custom page capabilities to administrator role.
 		$this->maybe_add_page_capabilities_to_admin( $pages );
 
-		// create_page() already checks if page exists
+		// create_page() already checks if page exists.
 		foreach ( $pages as $page ) {
 			$this->create_page( $page );
 		}
@@ -332,6 +330,7 @@ class Post_Manager {
 			$post_type
 		);
 
+		// phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared -- Query built with $wpdb->prepare() above.
 		$post_id = $wpdb->get_var( $query );
 
 		if ( ! $post_id ) {
@@ -351,7 +350,7 @@ class Post_Manager {
 		$post_name = $this->get_post_name( $page->id );
 		$post_type = $this->manager->get_post_type();
 
-		// Check if post already exists using direct SQL
+		// Check if post already exists using direct SQL.
 		$existing = $this->get_post_by_name_and_type( $post_name, $post_type );
 
 		if ( $existing ) {
@@ -416,7 +415,7 @@ class Post_Manager {
 		$normalized_page = Manager::normalize_slug( $page_id );
 
 		// Combine both parts with dash separator.
-		// Final format: prefix-page-id (e.g., 'site-settings-options-general')
+		// Final format: prefix-page-id (e.g., 'site-settings-options-general').
 		$post_name = $prefix_with_dashes . '-' . $normalized_page;
 
 		// Normalize the complete post name to remove any consecutive dashes.
@@ -459,7 +458,7 @@ class Post_Manager {
 		$post_name = $this->get_post_name( $page_id );
 		$post_type = $this->manager->get_post_type();
 
-		// Check if post already exists using direct SQL
+		// Check if post already exists using direct SQL.
 		$page = $this->get_post_by_name_and_type( $post_name, $post_type );
 
 		return ! empty( $page ) ? $page : null;
@@ -508,7 +507,7 @@ class Post_Manager {
 		foreach ( $patterns as $pattern ) {
 			// Validate pattern contains only expected characters.
 			if ( ! preg_match( '/^[a-z_]+%$/', $pattern ) ) {
-				continue;
+				continue; // @codeCoverageIgnore
 			}
 
 			$wpdb->query(

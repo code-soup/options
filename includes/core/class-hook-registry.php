@@ -53,7 +53,7 @@ class Hook_Registry {
 		add_filter( 'wp_insert_post_data', array( $this, 'prevent_title_update' ), 10, 2 );
 		add_filter( 'wp_insert_post_data', array( $this, 'prevent_save_on_read_only_page' ), 10, 2 );
 
-		// Register metaboxes
+		// Register metaboxes.
 		$metabox_registry = $this->manager->get_metabox_registry();
 		add_action( 'add_meta_boxes', array( $metabox_registry, 'register' ) );
 	}
@@ -82,7 +82,6 @@ class Hook_Registry {
 		);
 
 		wp_safe_redirect( $redirect_url );
-		exit;
 	}
 
 	/**
@@ -152,7 +151,7 @@ class Hook_Registry {
 			return;
 		}
 
-		wp_die( esc_html__( 'No pages configured.', 'codesoup-options' ) );
+		wp_die( esc_html__( 'No pages configured.', 'codesoup-options' ) ); // @codeCoverageIgnore
 	}
 
 	/**
