@@ -91,7 +91,7 @@ class Form_Handler {
 		$post = get_post( $post_id );
 		if ( ! $post || $post->post_type !== $this->manager->get_config( 'post_type' ) ) {
 			wp_die(
-				esc_html__( 'Invalid form submission.', 'codesoup-options' ),
+				esc_html__( 'Invalid options post.', 'codesoup-options' ),
 				esc_html__( 'Error', 'codesoup-options' ),
 				array( 'response' => 400 )
 			);
@@ -100,7 +100,7 @@ class Form_Handler {
 		$expected_post = $this->manager->get_post_by_page_id( $page_id );
 		if ( ! $expected_post || (int) $expected_post->ID !== $post_id ) {
 			wp_die(
-				esc_html__( 'Invalid form submission.', 'codesoup-options' ),
+				esc_html__( 'Post ID does not match the submitted page.', 'codesoup-options' ),
 				esc_html__( 'Error', 'codesoup-options' ),
 				array( 'response' => 400 )
 			);
@@ -109,6 +109,14 @@ class Form_Handler {
 		if ( ! $this->manager->can_edit_page( $post_id ) ) {
 			wp_die(
 				esc_html__( 'You do not have permission to edit this page.', 'codesoup-options' ),
+				esc_html__( 'Error', 'codesoup-options' ),
+				array( 'response' => 403 )
+			);
+		}
+
+		if ( ! $this->manager->is_page_save_allowed( $page_id ) ) {
+			wp_die(
+				esc_html__( 'Saving is disabled for this page.', 'codesoup-options' ),
 				esc_html__( 'Error', 'codesoup-options' ),
 				array( 'response' => 403 )
 			);
