@@ -21,7 +21,7 @@ Manage WordPress options using custom post types instead of the wp_options table
 
 ## Requirements
 
-- PHP >= 8.4
+- PHP >= 8.2
 - WordPress >= 6.0
 - Optional: ACF, CMB2, MetaBox.io, or Carbon Fields
 
