@@ -4,7 +4,7 @@ Tags: options, settings, custom post type, acf, metabox, admin
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 8.2
-Stable tag: 1.3.0
+Stable tag: 1.3.2
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -41,6 +41,9 @@ No. It is an alternative storage model using custom post types for structured, c
 No. ACF integration is enabled by default but can be disabled in configuration.
 
 == Changelog ==
+
+= 1.3.2 =
+* Fixed tabbed admin screen ID when menu parent slug does not match WordPress submenu registration
 
 = 1.3.0 =
 * Per-page `encrypt_at_rest` for native `post_content` encryption (`CSOPTv1` envelope, libsodium) via Manager save/get

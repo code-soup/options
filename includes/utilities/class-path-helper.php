@@ -122,6 +122,52 @@ class Path_Helper {
 	}
 
 	/**
+	 * Resolve WordPress admin screen ID for an options admin page.
+	 *
+	 * On the live settings screen (matching page query arg), uses the ID WordPress
+	 * registered, which can differ from menu.parent when the configured parent slug
+	 * does not match the submenu registration slug.
+	 *
+	 * @param string      $page_slug   Admin menu page slug.
+	 * @param string|null $menu_parent Parent menu slug from config; null for top-level.
+	 * @return string
+	 */
+	public static function get_admin_screen_id( string $page_slug, ?string $menu_parent = null ): string {
+		$fallback = self::build_admin_screen_id_fallback( $page_slug, $menu_parent );
+
+		$current_page = isset( $_GET['page'] )
+			? sanitize_text_field( wp_unslash( $_GET['page'] ) )
+			: '';
+
+		if ( $current_page !== $page_slug ) {
+			return $fallback;
+		}
+
+		$screen = self::get_current_screen();
+
+		if ( $screen && '' !== $screen->id ) {
+			return $screen->id;
+		}
+
+		return $fallback;
+	}
+
+	/**
+	 * Build config-based admin screen ID (used when the current screen is unavailable).
+	 *
+	 * @param string      $page_slug   Admin menu page slug.
+	 * @param string|null $menu_parent Parent menu slug from config; null for top-level.
+	 * @return string
+	 */
+	private static function build_admin_screen_id_fallback( string $page_slug, ?string $menu_parent ): string {
+		if ( ! empty( $menu_parent ) ) {
+			return $menu_parent . '_page_' . $page_slug;
+		}
+
+		return 'toplevel_page_' . $page_slug;
+	}
+
+	/**
 	 * Resolve package root when Composer symlinks leave realpath outside wp-content/plugins.
 	 *
 	 * @param string $default Default path derived from __DIR__.
