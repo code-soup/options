@@ -60,5 +60,8 @@ See [CHANGELOG.md](https://github.com/code-soup/codesoup-options/blob/master/CHA
 
 == Upgrade Notice ==
 
+= 1.3.2 =
+Fixes empty tabbed admin UI when the configured menu parent slug differs from the registered submenu parent.
+
 = 1.3.0 =
 Requires PHP 8.2. Recommended update for encryption support, tabbed UI save behavior, and asset loading in Composer or scoped installs.
