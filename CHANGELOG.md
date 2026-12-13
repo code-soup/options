@@ -2,9 +2,12 @@
 
 ## [Unreleased]
 
+## [1.3.1] - 2026-12-13
+
 ### Changed
 
-- Minimum PHP version is **8.2** (project requirement; 1.3.0 release notes below incorrectly listed 8.4)
+- Minimum PHP version is **8.2** across `composer.json`, plugin headers, `Plugin_Metadata`, and readmes (project requirement)
+- Corrects **1.3.0** documentation and shipped metadata that incorrectly required PHP **8.4** on the `v1.3.0` tag; runtime on current `master` matches **8.2**
 
 ## [1.3.0] - 2026-12-13
 
