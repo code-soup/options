@@ -42,21 +42,7 @@ class Migration {
 			);
 		}
 
-		if ( ! is_array( $old_config ) ) {
-			return array(
-				'success' => false,
-				'error'   => __( 'Old config must be an array', 'codesoup-options' ),
-			);
-		}
-
-		if ( ! is_array( $new_pages ) ) {
-			return array(
-				'success' => false,
-				'error'   => __( 'New pages must be an array', 'codesoup-options' ),
-			);
-		}
-
-		$new_config    = $instance->get_config();
+		$new_config = $instance->get_config();
 
 		// Normalize old config values the same way they would have been normalized
 		// when originally stored. This ensures we can match existing post names
@@ -147,7 +133,7 @@ class Migration {
 				$old_name = $post->post_name;
 
 				// Convert old prefix to dashes for post_name comparison.
-				$old_prefix_with_dashes = str_replace( '_', '-', $old_prefix );
+				$old_prefix_with_dashes    = str_replace( '_', '-', $old_prefix );
 				$old_prefix_with_separator = $old_prefix_with_dashes . '-';
 
 				if ( strpos( $old_name, $old_prefix_with_separator ) === 0 ) {
@@ -156,7 +142,7 @@ class Migration {
 
 					// Build new post name using format: {new-prefix-with-dashes}-{page-id}.
 					$new_prefix_with_dashes = str_replace( '_', '-', $new_prefix );
-					$new_name = Manager::normalize_slug( $new_prefix_with_dashes . '-' . $page_id );
+					$new_name               = Manager::normalize_slug( $new_prefix_with_dashes . '-' . $page_id );
 
 					$result = wp_update_post(
 						array(

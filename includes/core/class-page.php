@@ -55,6 +55,13 @@ class Page {
 	public readonly bool $hide_save_button;
 
 	/**
+	 * Encrypt serialized post_content at rest (native blob only; not used with ACF integration).
+	 *
+	 * @var bool
+	 */
+	public readonly bool $encrypt_at_rest;
+
+	/**
 	 * Constructor
 	 *
 	 * @param array $args Page arguments.
@@ -86,5 +93,6 @@ class Page {
 			? sanitize_text_field( $args['description'] )
 			: null;
 		$this->hide_save_button = (bool) ( $args['hide_save_button'] ?? false );
+		$this->encrypt_at_rest  = (bool) ( $args['encrypt_at_rest'] ?? false );
 	}
 }

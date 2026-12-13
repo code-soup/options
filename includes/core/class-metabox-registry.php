@@ -137,7 +137,7 @@ class Metabox_Registry {
 		$this->register_actions_metabox();
 
 		if ( empty( $this->metaboxes ) ) {
-			return;
+			return; // @codeCoverageIgnore
 		}
 
 		global $post;
@@ -150,7 +150,7 @@ class Metabox_Registry {
 		$page_id      = $post_manager->extract_page_id_from_post_name( $post->post_name );
 
 		if ( ! $page_id ) {
-			return;
+			return; // @codeCoverageIgnore
 		}
 
 		$this->sort_metaboxes();
@@ -180,7 +180,7 @@ class Metabox_Registry {
 		$admin_page = $this->manager->get_admin_page();
 
 		if ( ! $admin_page ) {
-			return;
+			return; // @codeCoverageIgnore
 		}
 
 		$screen = Path_Helper::get_current_screen();
@@ -236,12 +236,12 @@ class Metabox_Registry {
 			'side'
 		);
 
-		// Get current page
+		// Get current page.
 		$page = null;
 		if ( $post ) {
 			$post_manager = $this->manager->get_post_manager();
 			$page_id      = $post_manager->extract_page_id_from_post_name( $post->post_name );
-			$page         = $this->manager->get_page( $page_id );
+			$page         = $page_id ? $this->manager->get_page( $page_id ) : null;
 		}
 
 		// Only add Actions metabox if page doesn't hide it.

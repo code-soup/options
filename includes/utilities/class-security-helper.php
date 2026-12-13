@@ -23,7 +23,7 @@ class Security_Helper {
 	/**
 	 * Verify nonce from POST data
 	 *
-	 * @param string $nonce_key    Key in $_POST array (default: '_wpnonce').
+	 * @param string     $nonce_key    Key in $_POST array (default: '_wpnonce').
 	 * @param string|int $nonce_action Action name for nonce (default: -1).
 	 * @return bool True if nonce is valid, false otherwise.
 	 */
@@ -51,8 +51,8 @@ class Security_Helper {
 	 *
 	 * Combined check for nonce and user capability.
 	 *
-	 * @param string $capability   Required capability.
-	 * @param string $nonce_key    Key in $_POST array.
+	 * @param string     $capability   Required capability.
+	 * @param string     $nonce_key    Key in $_POST array.
 	 * @param string|int $nonce_action Action name for nonce (default: -1).
 	 * @return bool True if both checks pass, false otherwise.
 	 */
