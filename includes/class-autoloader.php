@@ -112,6 +112,7 @@ class Autoloader {
 			'Path_Helper'         => 'utilities/Path_Helper',
 			'Security_Helper'     => 'utilities/Security_Helper',
 			'Migration'           => 'utilities/Migration',
+			'Plugin_Metadata'     => 'utilities/Plugin_Metadata',
 			'Content_Cipher'      => 'utilities/Content_Cipher',
 		);
 
