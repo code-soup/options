@@ -2,18 +2,23 @@
 
 ## [Unreleased]
 
+## [1.3.0] - 2026-12-13
+
 ### Added
 
 - Per-page `encrypt_at_rest` for native `post_content` blob encryption (`CSOPTv1` envelope, libsodium secretbox) via `Manager::save_options()` / `get_options()`
 - `Content_Cipher` utility, encryption-related filters and actions (see `docs/filters-hooks.md`)
-
-## [1.3.0] - 2026-09-27
 
 ### Fixed
 
 - Tabs mode save button not shown when page configuration loads successfully (inverted condition in tab form template)
 - Asset URL generation for PHP-Scoper compatibility (standalone plugin + vendor package)
 - Dual-mode URL resolution with automatic fallback
+
+### Changed
+
+- Minimum PHP version is **8.4** (aligned with `composer.json`)
+- Repository layout: integration tests, static analysis, and extended docs live on **`develop`**; **`master`** carries runtime artifacts for releases (see README)
 
 ## [1.2.2] - 2026-07-06
 
