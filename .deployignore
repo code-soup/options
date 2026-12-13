@@ -1,4 +1,4 @@
-# Exclusions applied after production-files are copied (see wp-plugin-production-deploy).
+# Paths to omit when assembling a standalone WordPress plugin tree from the integration branch.
 # Repository / package dev files — not needed in standalone WordPress plugin installs.
 
 .github/
