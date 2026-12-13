@@ -1,0 +1,61 @@
+# Quality gates for integration work on develop (and PRs).
+# Slim master has no full test suite; integration gates run here on develop.
+
+name: CI
+
+on:
+  push:
+    branches:
+      - develop
+      - 'v/**'
+      - 'release/**'
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  quality:
+    name: PHP ${{ matrix.php }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        php: ['8.2', '8.4']
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          coverage: none
+
+      - name: Configure Composer GitHub OAuth
+        env:
+          CODESOUP_PAT: ${{ secrets.GITHUB_TOKEN_CODESOUP }}
+        run: |
+          if [ -n "${CODESOUP_PAT}" ]; then
+            composer config -g github-oauth.github.com "${CODESOUP_PAT}"
+          else
+            composer config -g github-oauth.github.com "${{ github.token }}"
+          fi
+
+      - name: Install dependencies
+        run: composer install --no-interaction --prefer-dist
+
+      - name: Lint PHP
+        run: composer lint
+
+      - name: PHPCS
+        run: composer lint:phpcs
+
+      - name: PHPStan
+        run: composer phpstan
+
+      - name: PHPUnit
+        run: composer test
