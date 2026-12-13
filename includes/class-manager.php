@@ -348,7 +348,7 @@ class Manager {
 					$this->instance_key,
 					$page_id
 				);
-				$encrypted = true;
+				$encrypted    = true;
 			}
 
 			// Use direct database update to avoid triggering save_post hooks
