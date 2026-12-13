@@ -51,6 +51,7 @@ final class AcfLocationTest extends TestCase {
 			array(
 				'ID'        => $post_id,
 				'post_name' => $post_name,
+				'post_type' => $manager->get_post_type(),
 			)
 		);
 

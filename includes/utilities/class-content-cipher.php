@@ -24,7 +24,7 @@ class Content_Cipher {
 	public const ENVELOPE_PREFIX = 'CSOPTv1:';
 
 	/**
-	 * wp_options key for optional site-specific master material.
+	 * WP options key for optional site-specific master material.
 	 */
 	public const OPTION_ENCRYPTION_KEY = 'codesoup_options_encryption_key';
 
@@ -158,6 +158,8 @@ class Content_Cipher {
 	}
 
 	/**
+	 * Encrypt plaintext with libsodium secretbox.
+	 *
 	 * @param string $message   Plaintext.
 	 * @param string $nonce     Nonce.
 	 * @param string $key       Binary key.
@@ -172,6 +174,8 @@ class Content_Cipher {
 	}
 
 	/**
+	 * Decrypt secretbox ciphertext.
+	 *
 	 * @param string $ciphertext Ciphertext (no nonce).
 	 * @param string $nonce      Nonce.
 	 * @param string $key        Binary key.
@@ -186,6 +190,8 @@ class Content_Cipher {
 	}
 
 	/**
+	 * Encode raw bytes as base64.
+	 *
 	 * @param string $binary Raw bytes.
 	 * @return string Base64.
 	 */
@@ -198,6 +204,8 @@ class Content_Cipher {
 	}
 
 	/**
+	 * Decode base64 payload to raw bytes.
+	 *
 	 * @param string $encoded Base64 payload.
 	 * @return string|false Raw bytes.
 	 */
