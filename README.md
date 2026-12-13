@@ -1,6 +1,6 @@
 # CodeSoup Options
 
-**Version 1.2.2** - WordPress options manager using custom post types with built-in ACF integration.
+**Version 1.3.0** - WordPress options manager using custom post types with built-in ACF integration.
 
 Manage WordPress options using custom post types instead of the wp_options table. Includes built-in Advanced Custom Fields integration and can be extended to use with any field framework (CMB2, MetaBox.io, Carbon Fields) or native metaboxes.
 
@@ -17,10 +17,11 @@ Manage WordPress options using custom post types instead of the wp_options table
 - **CodeSoup Metabox Schema** - Designed to work with [CodeSoup Metabox Schema](https://github.com/code-soup/metabox-schema) for declarative form generation
 - **Extensible** - Can be extended to use with CMB2, MetaBox.io, Carbon Fields, or native metaboxes
 - **Two UI Modes** - Choose between traditional pages mode or tabbed interface
+- **At-rest encryption (native)** - Optional per-page `encrypt_at_rest` for native metabox / metabox-schema flows (see [API on `develop`](https://github.com/code-soup/options/blob/develop/docs/api.md))
 
 ## Requirements
 
-- PHP >= 7.4
+- PHP >= 8.4
 - WordPress >= 6.0
 - Optional: ACF, CMB2, MetaBox.io, or Carbon Fields
 
@@ -32,9 +33,11 @@ Manage WordPress options using custom post types instead of the wp_options table
 composer require codesoup/options
 ```
 
+Use Packagist, release tags, or this `master` branch (runtime library tree).
+
 ### As WordPress Plugin
 
-**Production branch (plugin files only, no dev tooling):** clone or download the [`production`](https://github.com/code-soup/options/tree/production) branch, or run the [production deploy workflow](docs/wordpress-plugin-deploy.md) after merging to `master`.
+Clone or download the [`production`](https://github.com/code-soup/options/tree/production) branch (plugin files only). To rebuild `production` from source, use the [production deploy workflow](https://github.com/code-soup/options/blob/develop/.github/workflows/production-deploy.yml) on the **`develop`** branch.
 
 1. Download and extract to `wp-content/plugins/codesoup-options`
 2. Activate the plugin
@@ -80,7 +83,7 @@ $manager->init();
 $options = Manager::get( 'site_settings' )->get_options( 'general' );
 ```
 
-**Note:** You must create your own HTML fields in the template and implement a save handler using `Manager::save_options()`. See **[Native Metaboxes](docs/native.md)** for details.
+**Note:** You must create your own HTML fields in the template and implement a save handler using `Manager::save_options()`. See **[Native Metaboxes](https://github.com/code-soup/options/blob/develop/docs/native.md)** on `develop` for details.
 
 ### With ACF (Default)
 
@@ -104,21 +107,19 @@ $manager->init();
 $logo = Manager::get( 'theme_settings' )->get_option( 'general', 'site_logo' );
 ```
 
-**Note:** Create ACF field groups and assign them using the "CodeSoup Options" location rule (select your page ID, e.g., "general"). ACF handles saving automatically - no save_post hook needed. See **[ACF Integration](docs/acf.md)** for details.
+**Note:** Create ACF field groups and assign them using the "CodeSoup Options" location rule (select your page ID, e.g., "general"). ACF handles saving automatically - no save_post hook needed. See **[ACF Integration](https://github.com/code-soup/options/blob/develop/docs/acf.md)** on `develop` for details.
 
 ## Documentation
 
-- **[Examples](docs/examples/)** - Working code examples
-- **[Tabbed UI](docs/tabbed-ui.md)** - Modern tabbed interface
-- **[Native Metaboxes](docs/native.md)** - Using without any framework
-- **[ACF Integration](docs/acf.md)** - Using with Advanced Custom Fields
-- **[Custom Integrations](docs/custom-integrations.md)** - CMB2, MetaBox.io, Carbon Fields
-- **[API Reference](docs/api.md)** - Complete method documentation
-- **[Migration Guide](docs/migration.md)** - Migrating post_type, prefix, and capabilities
+Full guides and examples live on the **[`develop` branch](https://github.com/code-soup/options/tree/develop/docs)**:
 
-## Agent Skills
-
-AI-optimized documentation for agents is available in the `skills/` directory. See **[skills/README.md](skills/README.md)** for installation and usage.
+- [Examples](https://github.com/code-soup/options/tree/develop/docs/examples/)
+- [Tabbed UI](https://github.com/code-soup/options/blob/develop/docs/tabbed-ui.md)
+- [Native Metaboxes](https://github.com/code-soup/options/blob/develop/docs/native.md)
+- [ACF Integration](https://github.com/code-soup/options/blob/develop/docs/acf.md)
+- [Custom integrations](https://github.com/code-soup/options/blob/develop/docs/custom-integrations.md)
+- [API reference](https://github.com/code-soup/options/blob/develop/docs/api.md)
+- [Migration guide](https://github.com/code-soup/options/blob/develop/docs/migration.md)
 
 ## Configuration
 
@@ -142,7 +143,7 @@ Manager::create(
 
 		// UI configuration
 		'ui'             => array(
-			'mode'          => 'pages',  // 'pages' or 'tabs' (see docs/tabbed-ui.md)
+			'mode'          => 'pages',  // 'pages' or 'tabs'
 			'tab_position'  => 'top',    // 'top' or 'left' (tabs mode only)
 			'templates_dir' => null,     // Custom templates directory path
 		),
@@ -165,7 +166,11 @@ Manager::create(
 );
 ```
 
-**Note:** The old flat configuration structure triggers deprecation warnings. See [Migration Guide](docs/migration-v1.1.md) to upgrade.
+**Note:** The old flat configuration structure triggers deprecation warnings. See the [v1.1 migration guide](https://github.com/code-soup/options/blob/develop/docs/migration-v1.1.md) on `develop`.
+
+## Contributing
+
+Tests, tooling, and pull requests use the **[`develop`](https://github.com/code-soup/options/tree/develop)** branch. This `master` branch is the runtime tree used for releases and Composer installs.
 
 ## License
 
