@@ -85,4 +85,23 @@ final class AdminPageTest extends TestCase {
 		);
 		$this->assertStringContainsString( 'tools.php_page_', $manager->get_admin_page()->get_screen_id() );
 	}
+
+	public function test_submenu_screen_id_prefers_wordpress_screen_on_page(): void {
+		$manager = $this->createManager(
+			'tabs_wp_screen',
+			array(
+				'menu' => array( 'parent' => 'configured-parent-slug' ),
+				'ui'   => array( 'mode' => 'tabs' ),
+			)
+		);
+		$admin = $manager->get_admin_page();
+		$slug  = $admin->get_page_slug();
+
+		$screen     = new WP_Screen();
+		$screen->id = 'actual-parent_page_' . $slug;
+		$GLOBALS['codesoup_test_screen'] = $screen;
+		$_GET['page']                      = $slug;
+
+		$this->assertSame( $screen->id, $admin->get_screen_id() );
+	}
 }
