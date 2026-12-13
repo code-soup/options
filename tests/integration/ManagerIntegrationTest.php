@@ -102,11 +102,20 @@ final class ManagerIntegrationTest extends \PHPUnit\Framework\TestCase {
 			)
 		);
 
+		$manager->register_page(
+			array(
+				'id'         => 'general',
+				'title'      => 'General',
+				'capability' => 'manage_options',
+			)
+		);
+
 		$post_type = $manager->get_post_type();
 		$GLOBALS['codesoup_test_posts'][7] = new WP_Post(
 			array(
 				'ID'        => 7,
 				'post_type' => $post_type,
+				'post_name' => $manager->get_post_manager()->get_post_name( 'general' ),
 			)
 		);
 		$GLOBALS['codesoup_test_post_meta'][7] = array(
