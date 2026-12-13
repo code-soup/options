@@ -6,10 +6,11 @@ This repository is a **Composer package** and a **standalone WordPress plugin**.
 
 | Branch | Purpose |
 |--------|---------|
-| `master` | Development source (this tree) |
+| `develop` | Integration source (full tree, CI, this workflow) |
+| `master` | Slim runtime line for Composer consumers and release promotion |
 | `production` | Auto-generated runtime plugin (force-pushed by CI) |
 
-Install the plugin from `production` for a minimal tree, or use Composer from `master` / Packagist as today.
+Install the plugin from `production` for a minimal tree, or use Composer from `master` / Packagist tags.
 
 ## Workflow
 
@@ -17,8 +18,10 @@ File: [`.github/workflows/production-deploy.yml`](../.github/workflows/productio
 
 **Triggers:**
 
-- Push to `master`
+- Push to `develop`
 - Manual **Run workflow** (`workflow_dispatch`)
+
+Workflows live on **`develop`** only (not on slim `master`). Trigger from the Actions tab while viewing the `develop` branch, or push to `develop`.
 
 **What it does:**
 
@@ -28,18 +31,20 @@ File: [`.github/workflows/production-deploy.yml`](../.github/workflows/productio
 4. Applies [`.deployignore`](../.deployignore)
 5. Force-pushes to `production`
 
+No version tags are created automatically; tagging on `master` is manual after release approval.
+
 ## Included in production builds
 
 Default copy list:
 
 - `includes/`, `assets/`, `index.php`
-- `LICENSE.txt`, `README.md`, `CHANGELOG.md`, `readme.txt` (when present on `master`)
+- `LICENSE.txt`, `README.md`, `CHANGELOG.md`, `readme.txt`
 
 ## Before you release
 
-1. Merge plugin metadata (`readme.txt`, version headers) onto `master` if not already there.
-2. Let the workflow run (or trigger it manually).
-3. Tag from `production` or attach a zip built from that branch if you distribute archives.
+1. Merge plugin metadata (`readme.txt`, version headers) onto `develop` (then promote runtime to `master` per release process).
+2. Let the workflow run (or trigger it manually from `develop`).
+3. Tag from `master` after promotion, or attach a zip built from `production` if you distribute archives.
 
 ## Local parity
 
