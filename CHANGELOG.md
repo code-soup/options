@@ -2,6 +2,12 @@
 
 ## [Unreleased]
 
+## [1.3.2] - 2026-12-13
+
+### Fixed
+
+- Tabbed admin UI screen ID resolution when `menu.parent` does not match the WordPress submenu parent slug (empty metaboxes and skipped registration)
+
 ## [1.3.1] - 2026-12-13
 
 ### Changed

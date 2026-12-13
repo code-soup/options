@@ -4,7 +4,7 @@ Tags: options, settings, custom post type, acf, metabox, admin
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 8.2
-Stable tag: 1.3.1
+Stable tag: 1.3.2
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -21,7 +21,6 @@ CodeSoup Options stores site settings in custom post types instead of the `wp_op
 * Built-in ACF integration (optional)
 * Extensible integration layer for other field frameworks
 * Per-page option to hide the save button (read-only pages)
-* Optional per-page at-rest encryption for native metabox `post_content` (`encrypt_at_rest`)
 
 == Installation ==
 
@@ -43,13 +42,18 @@ No. ACF integration is enabled by default but can be disabled in configuration.
 
 == Changelog ==
 
+= 1.3.2 =
+* Fixed tabbed admin screen ID when menu parent slug does not match WordPress submenu registration
+
 = 1.3.1 =
 * PHP 8.2 minimum across composer, headers, and readmes (corrects 1.3.0 docs/metadata that listed 8.4)
 
 = 1.3.0 =
-* Per-page `encrypt_at_rest` for native post_content encryption (libsodium)
-* Asset URL fixes for standalone and Composer vendor installs
-* Tabs mode save button display fix; plugin metadata and PHP 8.2 requirement
+* Per-page `encrypt_at_rest` for native `post_content` encryption (`CSOPTv1` envelope, libsodium) via Manager save/get
+* `Content_Cipher` utility and encryption-related hooks (see project documentation)
+* Tabs mode save button fix when page configuration loads successfully
+* Asset URL fixes for standalone, PHP-Scoper, and Composer vendor installs
+* Plugin metadata and admin asset versions aligned with release (minimum PHP is 8.2; see project requirement)
 
 = 1.2.2 =
 * `hide_save_button` page configuration
@@ -59,8 +63,8 @@ See [CHANGELOG.md](https://github.com/code-soup/codesoup-options/blob/master/CHA
 
 == Upgrade Notice ==
 
-= 1.3.1 =
-Requires PHP 8.2. Use this release if you need consistent 8.2 requirement metadata after `v1.3.0`.
+= 1.3.2 =
+Fixes empty tabbed admin UI when the configured menu parent slug differs from the registered submenu parent.
 
 = 1.3.0 =
 Requires PHP 8.2. Recommended update for encryption support, tabbed UI save behavior, and asset loading in Composer or scoped installs.
