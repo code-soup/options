@@ -33,7 +33,7 @@ Manage WordPress options using custom post types instead of the wp_options table
 composer require codesoup/options
 ```
 
-Use Packagist, release tags, or the `master` branch (runtime library tree).
+Use Packagist, release tags, or the default **`master`** branch (runtime library tree). Development happens on **`develop`**.
 
 ### As WordPress Plugin
 
@@ -169,10 +169,6 @@ Manager::create(
 ```
 
 **Note:** The old flat configuration structure triggers deprecation warnings. See [Migration Guide](docs/migration-v1.1.md) to upgrade.
-
-## Contributing
-
-Day-to-day development targets **`develop`** (`master` is runtime-only for Composer consumers and release promotion). Check out `develop`, run `composer install`, then the quality gates: `composer lint`, `composer lint:phpcs`, `composer phpstan`, and `composer test`.
 
 ## License
 
