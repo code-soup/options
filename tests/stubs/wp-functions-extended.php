@@ -209,6 +209,20 @@ if ( ! function_exists( 'check_admin_referer' ) ) {
 	}
 }
 
+if ( ! function_exists( 'wp_salt' ) ) {
+	/**
+	 * @param string $scheme Salt scheme.
+	 * @return string
+	 */
+	function wp_salt( string $scheme = 'auth' ): string {
+		$salts = $GLOBALS['codesoup_test_salts'] ?? array();
+		if ( isset( $salts[ $scheme ] ) ) {
+			return (string) $salts[ $scheme ];
+		}
+		return 'test-salt-' . $scheme;
+	}
+}
+
 if ( ! function_exists( 'get_option' ) ) {
 	function get_option( string $option, $default = false ) {
 		return $GLOBALS['codesoup_test_options'][ $option ] ?? $default;
