@@ -490,6 +490,7 @@ array(
 	'capability'       => 'manage_options',    // Required: User capability
 	'description'      => 'Site settings',     // Optional: Page description (stored in post_excerpt)
 	'hide_save_button' => false,               // Optional: Hide save button (default: false)
+	'encrypt_at_rest'  => false,               // Optional: Encrypt entire post_content blob (native only)
 )
 ```
 
@@ -508,6 +509,14 @@ array(
 - Set `hide_save_button` to `true` to hide the save button for a specific page
 - Useful for read-only pages or pages with custom save handlers
 - Default: `false` (save button is shown)
+
+**Encrypt at rest (native metabox / metabox-schema integrators only):**
+- Set `encrypt_at_rest` to `true` to encrypt the **entire** serialized `post_content` value for that page (`maybe_serialize( $full_options_array )` → libsodium secretbox → `CSOPTv1:` envelope).
+- Applies only to `Manager::save_options()` / `Manager::get_options()` when **no integrations are enabled** for the manager instance (set `'integrations' => ['acf' => ['enabled' => false]]` or equivalent). If ACF or another integration is active, the flag is ignored: ACF stores field values in post meta and mirrors plaintext into `post_content`.
+- Intended for native metabox flows (including forms rendered via **codesoup/metabox-schema** in the integrator’s theme/plugin). Options does not depend on metabox-schema; enabling encryption is the integrator’s responsibility on schema-driven native pages.
+- **Do not** use this as ACF secret-field protection; ACF meta remains plaintext.
+- Legacy plaintext `post_content` continues to read until the next save rewrites the envelope. Existing `CSOPTv1:` blobs decrypt even if the flag is later set to `false`.
+- Key material (in order): `CODESOUP_OPTIONS_ENCRYPTION_KEY` in `wp-config.php`, optional persisted `codesoup_options_encryption_key` (see `Content_Cipher::maybe_persist_site_encryption_key()` on save), else `wp_salt( 'secure_auth' )`. Per-page keys use HKDF over instance key and page ID.
 
 ---
 
