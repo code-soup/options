@@ -70,16 +70,16 @@ class Admin_Page {
 	 * @return string
 	 */
 	public function get_screen_id(): string {
-		$config = $this->manager->get_config();
+		$config    = $this->manager->get_config();
 		$page_slug = $this->get_page_slug();
 
 		if ( ! empty( $config['menu']['parent'] ) ) {
-			// Submenu page: parent_page_slug
+			// Submenu page: parent_page_slug.
 			return $config['menu']['parent'] . '_page_' . $page_slug;
 		}
 
-		// Top-level menu page: toplevel_page_slug
-		// WordPress automatically prefixes top-level menu pages with 'toplevel_page_'
+		// Top-level menu page: toplevel_page_slug.
+		// WordPress automatically prefixes top-level menu pages with 'toplevel_page_'.
 		return 'toplevel_page_' . $page_slug;
 	}
 
@@ -141,6 +141,29 @@ class Admin_Page {
 		}
 
 		return null;
+	}
+
+	/**
+	 * Render tabs navigation on the post edit screen (tabs mode).
+	 *
+	 * @return void
+	 */
+	public function render_tabs_on_edit_page(): void {
+		$tab_position = $this->manager->get_config( 'tab_position' );
+		$tab_pages    = $this->manager->get_pages();
+		$active_tab   = $this->get_active_tab();
+
+		if ( ! $active_tab || empty( $tab_pages ) ) {
+			return;
+		}
+
+		$navigation_template = $this->manager->get_template_path(
+			sprintf( 'tabs/navigation/%s.php', 'top' === $tab_position ? 'horizontal' : 'vertical' )
+		);
+
+		if ( file_exists( $navigation_template ) ) {
+			require $navigation_template;
+		}
 	}
 
 	/**
@@ -209,7 +232,7 @@ class Admin_Page {
 
 		$config = $this->manager->get_config();
 
-		// Enqueue styles unless disabled
+		// Enqueue styles unless disabled.
 		if ( ! $config['assets']['disable_styles'] ) {
 			wp_enqueue_style(
 				'codesoup-options-tabs',
@@ -219,7 +242,7 @@ class Admin_Page {
 			);
 		}
 
-		// Enqueue scripts unless disabled
+		// Enqueue scripts unless disabled.
 		if ( ! $config['assets']['disable_scripts'] ) {
 			wp_enqueue_script(
 				'codesoup-options-tabs',
@@ -230,7 +253,7 @@ class Admin_Page {
 			);
 		}
 
-		// Always enqueue WordPress core scripts
+		// Always enqueue WordPress core scripts.
 		wp_enqueue_script( 'postbox' );
 		wp_enqueue_style( 'wp-admin' );
 	}
