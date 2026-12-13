@@ -238,7 +238,7 @@ class Admin_Page {
 				'codesoup-options-tabs',
 				Path_Helper::get_asset_url( 'css/admin-tabs.css' ),
 				array(),
-				'1.3.0'
+				Plugin_Metadata::VERSION
 			);
 		}
 
@@ -248,7 +248,7 @@ class Admin_Page {
 				'codesoup-options-tabs',
 				Path_Helper::get_asset_url( 'js/admin-tabs.js' ),
 				array( 'jquery' ),
-				'1.3.0',
+				Plugin_Metadata::VERSION,
 				true
 			);
 		}

@@ -17,7 +17,10 @@
 
 ### Changed
 
+- WordPress plugin metadata: `readme.txt`, `Tested up to` header, and `Plugin_Metadata` constants for version and requirements
+- Admin asset enqueue versions aligned with plugin release version
 - Minimum PHP version is **8.4** (aligned with `composer.json`)
+- Repository layout: integration tests, static analysis, and extended docs live on **`develop`**; **`master`** carries runtime artifacts for releases (see README)
 
 ## [1.2.2] - 2026-07-06
 
