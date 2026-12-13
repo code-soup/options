@@ -37,7 +37,7 @@ Use Packagist, release tags, or this `master` branch (runtime library tree).
 
 ### As WordPress Plugin
 
-Use a **[release tag](https://github.com/code-soup/options/tags)** (recommended), this **`master`** branch, or the [`production`](https://github.com/code-soup/options/tree/production) plugin tree. Releases are promoted to `master` and tagged manually (for example `v1.3.0`); there is no automated deploy from CI.
+Use a **[release tag](https://github.com/code-soup/options/tags)** (recommended) or this **`master`** branch (slim runtime plugin tree). Releases are promoted to `master` and tagged manually (for example `v1.3.0`); there is no automated deploy from CI.
 
 1. Download and extract to `wp-content/plugins/codesoup-options`
 2. Activate the plugin
