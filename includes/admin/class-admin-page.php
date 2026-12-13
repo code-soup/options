@@ -75,7 +75,8 @@ class Admin_Page {
 
 		return Path_Helper::get_admin_screen_id(
 			$this->get_page_slug(),
-			! empty( $parent ) ? (string) $parent : null
+			! empty( $parent ) ? (string) $parent : null,
+			$this->manager->get_admin_menu_hook()
 		);
 	}
 

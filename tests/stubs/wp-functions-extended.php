@@ -451,8 +451,9 @@ if ( ! function_exists( 'acf' ) ) {
 }
 
 if ( ! function_exists( 'add_menu_page' ) ) {
-	function add_menu_page( string $page_title, string $menu_title, string $capability, string $menu_slug, $callback = '', string $icon_url = '', $position = null ): void {
-		unset( $page_title, $menu_title, $capability, $menu_slug, $callback, $icon_url, $position );
+	function add_menu_page( string $page_title, string $menu_title, string $capability, string $menu_slug, $callback = '', string $icon_url = '', $position = null ): string {
+		unset( $page_title, $menu_title, $capability, $callback, $icon_url, $position );
+		return 'toplevel_page_' . $menu_slug;
 	}
 }
 
@@ -467,8 +468,9 @@ if ( ! function_exists( 'selected' ) ) {
 }
 
 if ( ! function_exists( 'add_submenu_page' ) ) {
-	function add_submenu_page( string $parent_slug, string $page_title, string $menu_title, string $capability, string $menu_slug, $callback = '', ?int $position = null ): void {
-		unset( $parent_slug, $page_title, $menu_title, $capability, $menu_slug, $callback, $position );
+	function add_submenu_page( string $parent_slug, string $page_title, string $menu_title, string $capability, string $menu_slug, $callback = '', ?int $position = null ): string {
+		unset( $page_title, $menu_title, $capability, $callback, $position );
+		return $parent_slug . '_page_' . $menu_slug;
 	}
 }
 

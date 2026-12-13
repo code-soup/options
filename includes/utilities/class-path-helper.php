@@ -128,12 +128,13 @@ class Path_Helper {
 	 * registered, which can differ from menu.parent when the configured parent slug
 	 * does not match the submenu registration slug.
 	 *
-	 * @param string      $page_slug   Admin menu page slug.
-	 * @param string|null $menu_parent Parent menu slug from config; null for top-level.
+	 * @param string      $page_slug            Admin menu page slug.
+	 * @param string|null $menu_parent          Parent menu slug from config; null for top-level.
+	 * @param string|null $registered_menu_hook Hook suffix from add_menu_page / add_submenu_page when available.
 	 * @return string
 	 */
-	public static function get_admin_screen_id( string $page_slug, ?string $menu_parent = null ): string {
-		$fallback = self::build_admin_screen_id_fallback( $page_slug, $menu_parent );
+	public static function get_admin_screen_id( string $page_slug, ?string $menu_parent = null, ?string $registered_menu_hook = null ): string {
+		$fallback = self::build_admin_screen_id_fallback( $page_slug, $menu_parent, $registered_menu_hook );
 
 		$current_page = isset( $_GET['page'] )
 			? sanitize_text_field( wp_unslash( $_GET['page'] ) )
@@ -155,11 +156,16 @@ class Path_Helper {
 	/**
 	 * Build config-based admin screen ID (used when the current screen is unavailable).
 	 *
-	 * @param string      $page_slug   Admin menu page slug.
-	 * @param string|null $menu_parent Parent menu slug from config; null for top-level.
+	 * @param string      $page_slug            Admin menu page slug.
+	 * @param string|null $menu_parent          Parent menu slug from config; null for top-level.
+	 * @param string|null $registered_menu_hook Hook suffix from menu registration when available.
 	 * @return string
 	 */
-	private static function build_admin_screen_id_fallback( string $page_slug, ?string $menu_parent ): string {
+	private static function build_admin_screen_id_fallback( string $page_slug, ?string $menu_parent, ?string $registered_menu_hook = null ): string {
+		if ( ! empty( $registered_menu_hook ) ) {
+			return $registered_menu_hook;
+		}
+
 		if ( ! empty( $menu_parent ) ) {
 			return $menu_parent . '_page_' . $page_slug;
 		}
