@@ -1,6 +1,6 @@
 # CodeSoup Options
 
-**Version 1.3.1** - WordPress options manager using custom post types with built-in ACF integration.
+**Version 1.3.2** - WordPress options manager using custom post types with built-in ACF integration.
 
 Manage WordPress options using custom post types instead of the wp_options table. Includes built-in Advanced Custom Fields integration and can be extended to use with any field framework (CMB2, MetaBox.io, Carbon Fields) or native metaboxes.
 
