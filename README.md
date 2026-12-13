@@ -37,7 +37,7 @@ Use Packagist, release tags, or the default **`master`** branch (runtime library
 
 ### As WordPress Plugin
 
-**Production branch (plugin files only, no dev tooling):** clone or download the [`production`](https://github.com/code-soup/options/tree/production) branch. To rebuild `production` from this repo, run the [production deploy workflow](docs/wordpress-plugin-deploy.md) from the **`develop`** branch (workflows are not on slim `master`).
+Use a **[release tag](https://github.com/code-soup/options/tags)** (recommended) or the slim **`master`** branch (runtime plugin tree after manual promote from `develop`). There is no automated deploy branch or CI release.
 
 1. Download and extract to `wp-content/plugins/codesoup-options`
 2. Activate the plugin
