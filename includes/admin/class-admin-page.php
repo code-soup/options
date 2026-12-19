@@ -104,7 +104,7 @@ class Admin_Page {
 			return null;
 		}
 
-		$pages = $this->manager->get_pages();
+		$pages = $this->manager->get_ordered_pages();
 		return $pages[ $active_tab ] ?? null;
 	}
 
@@ -114,7 +114,7 @@ class Admin_Page {
 	 * @return string|null
 	 */
 	private function determine_active_tab(): ?string {
-		$pages = $this->manager->get_pages();
+		$pages = $this->manager->get_ordered_pages();
 
 		if ( empty( $pages ) ) {
 			return null;
@@ -147,7 +147,7 @@ class Admin_Page {
 	 */
 	public function render_tabs_on_edit_page(): void {
 		$tab_position = $this->manager->get_config( 'tab_position' );
-		$tab_pages    = $this->manager->get_pages();
+		$tab_pages    = $this->manager->get_ordered_pages();
 		$active_tab   = $this->get_active_tab();
 
 		if ( ! $active_tab || empty( $tab_pages ) ) {
@@ -177,7 +177,7 @@ class Admin_Page {
 			);
 		}
 
-		$tab_pages    = $this->manager->get_pages();
+		$tab_pages    = $this->manager->get_ordered_pages();
 		$tab_position = $this->manager->get_config( 'tab_position' );
 
 		require $this->manager->get_template_path( 'tabs/wrapper.php' );
