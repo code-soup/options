@@ -1,6 +1,6 @@
 # CodeSoup Options
 
-**Version 1.3.0** - WordPress options manager using custom post types with built-in ACF integration.
+**Version 1.4.0** - WordPress options manager using custom post types with built-in ACF integration.
 
 Manage WordPress options using custom post types instead of the wp_options table. Includes built-in Advanced Custom Fields integration and can be extended to use with any field framework (CMB2, MetaBox.io, Carbon Fields) or native metaboxes.
 
@@ -17,6 +17,7 @@ Manage WordPress options using custom post types instead of the wp_options table
 - **CodeSoup Metabox Schema** - Designed to work with [CodeSoup Metabox Schema](https://github.com/code-soup/metabox-schema) for declarative form generation
 - **Extensible** - Can be extended to use with CMB2, MetaBox.io, Carbon Fields, or native metaboxes
 - **Two UI Modes** - Choose between traditional pages mode or tabbed interface
+- **Pages menu** - A–Z or manual sort, optional per-page admin submenus, optional admin bar links (pages mode)
 - **At-rest encryption (native)** - Optional per-page `encrypt_at_rest` for native metabox / metabox-schema flows (see [API](docs/api.md))
 
 ## Requirements
@@ -108,6 +109,39 @@ $logo = Manager::get( 'theme_settings' )->get_option( 'general', 'site_logo' );
 ```
 
 **Note:** Create ACF field groups and assign them using the "CodeSoup Options" location rule (select your page ID, e.g., "general"). ACF handles saving automatically - no save_post hook needed. See **[ACF Integration](docs/acf.md)** for details.
+
+## Pages menu: sort, submenus, admin bar
+
+In **pages mode**, the main menu opens a list of registered pages. You can also expose individual pages as **submenus**, control **sort order**, and add **admin bar** shortcuts.
+
+```php
+use CodeSoup\Options\Manager;
+
+$manager = Manager::create(
+	'site_settings',
+	array(
+		'menu' => array(
+			'label' => 'Site Settings',
+			'sort'  => 'manual', // default: 'az' (sort by page title)
+		),
+	)
+);
+
+$manager->register_page(
+	array(
+		'id'              => 'general',
+		'title'           => 'General',
+		'capability'      => 'manage_options',
+		'show_in_submenu' => true,  // pages mode: submenu under main options menu
+		'admin_bar'       => true,  // top-level admin bar link when user has capability
+		'sort_order'      => 10,    // used when menu.sort is 'manual' (lower first)
+	)
+);
+
+$manager->init();
+```
+
+See **[UI modes](docs/ui-modes.md)**, **[API: page configuration](docs/api.md#page-configuration)**, and **[example 05](docs/examples/05-menu-submenu-sort-adminbar.php)**.
 
 ## Documentation
 

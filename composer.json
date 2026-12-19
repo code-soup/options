@@ -1,5 +1,6 @@
 {
 	"name": "codesoup/options",
+	"version": "1.4.0",
 	"description": "Framework-agnostic WordPress options manager using custom post types. Supports ACF, custom metaboxes, and extensible integrations.",
 	"homepage": "https://www.codesoup.co",
 	"type": "package",

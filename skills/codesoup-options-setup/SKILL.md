@@ -529,6 +529,16 @@ Manager::create(
 - When `menu.parent` is set, `menu.icon` and `menu.position` are ignored
 - User must have capability for at least one page to see the menu
 
+### Menu page order and pages-mode submenus (v1.4.0+)
+
+**Instance `menu.sort`:** `az` (default, by page title) or `manual` (per-page `sort_order`, lower first). Applies to the pages list, admin submenus, and tab navigation.
+
+**Per-page (pages mode):**
+- `show_in_submenu` — register a submenu under the instance main options menu (redirects to the post editor).
+- `admin_bar` — add a top-level admin bar link when the user has the page capability.
+
+See `docs/examples/05-menu-submenu-sort-adminbar.php` and `skills/codesoup-options-setup/examples/menu-placement.md`.
+
 ### Debug Mode
 
 Controls error logging to PHP error log:

@@ -4,7 +4,7 @@ Tags: options, settings, custom post type, acf, metabox, admin
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 8.2
-Stable tag: 1.3.2
+Stable tag: 1.4.0
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -21,6 +21,7 @@ CodeSoup Options stores site settings in custom post types instead of the `wp_op
 * Built-in ACF integration (optional)
 * Extensible integration layer for other field frameworks
 * Per-page option to hide the save button (read-only pages)
+* Pages mode submenus, A–Z or manual page sort, and optional admin bar shortcuts
 
 == Installation ==
 
@@ -42,6 +43,11 @@ No. ACF integration is enabled by default but can be disabled in configuration.
 
 == Changelog ==
 
+= 1.4.0 =
+* Pages mode per-page admin submenus (`show_in_submenu`)
+* Menu page order: `menu.sort` `az` or `manual` with `sort_order`
+* Per-page WordPress admin bar links (`admin_bar`)
+
 = 1.3.2 =
 * Fixed tabbed admin screen ID when menu parent slug does not match WordPress submenu registration
 
@@ -59,6 +65,9 @@ No. ACF integration is enabled by default but can be disabled in configuration.
 See [CHANGELOG.md](https://github.com/code-soup/codesoup-options/blob/master/CHANGELOG.md) for full history.
 
 == Upgrade Notice ==
+
+= 1.4.0 =
+Adds optional admin submenus, page sort order, and admin bar links; defaults preserve previous menu behavior.
 
 = 1.3.2 =
 Fixes empty tabbed admin UI when the configured menu parent slug differs from the registered submenu parent.
