@@ -202,6 +202,15 @@ class Config_Helper {
 			}
 		}
 
+		if ( isset( $config['menu']['sort'] ) ) {
+			$sort = $config['menu']['sort'];
+			if ( ! in_array( $sort, array( 'az', 'manual' ), true ) ) {
+				throw new \InvalidArgumentException(
+					esc_html__( 'Config "menu.sort" must be "az" or "manual".', 'codesoup-options' )
+				);
+			}
+		}
+
 		// Validate menu_icon starts with dashicons- or is a valid URL/base64.
 		if ( isset( $config['menu']['icon'] ) ) {
 			$icon = $config['menu']['icon'];

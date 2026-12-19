@@ -181,6 +181,7 @@ array(
 		'icon'     => 'dashicons-admin-generic', // Dashicon or URL
 		'position' => 80,                    // Menu position (1-100)
 		'parent'   => null,                  // Parent menu slug for submenu
+		'sort'     => 'az',                  // Page order in admin UI: 'az' or 'manual'
 	),
 	'ui'             => array(
 		'mode'         => 'pages',           // 'pages' or 'tabs'
@@ -349,6 +350,47 @@ Manager::create(
 
 ---
 
+### `menu.sort` - Page order in admin UI
+
+Controls how registered pages are ordered in the pages list, admin submenus, and tab navigation.
+
+**Values:**
+- `'az'` (default) — Sort by page `title` (case-insensitive), then by `id`.
+- `'manual'` — Sort by each page's `sort_order` (ascending), then title, then `id`.
+
+**Examples:**
+
+```php
+Manager::create(
+	'site_settings',
+	array(
+		'menu' => array(
+			'label' => 'Site Settings',
+			'sort'  => 'manual',
+		),
+	)
+);
+
+$manager->register_pages(
+	array(
+		array(
+			'id'          => 'advanced',
+			'title'       => 'Advanced',
+			'capability'  => 'manage_options',
+			'sort_order'  => 20,
+		),
+		array(
+			'id'          => 'general',
+			'title'       => 'General',
+			'capability'  => 'manage_options',
+			'sort_order'  => 10,
+		),
+	)
+);
+```
+
+---
+
 ### `ui.tab_position` - Tab Layout
 
 Controls tab placement in tabs mode. Only used when `ui.mode` is `'tabs'`.
@@ -492,6 +534,9 @@ array(
 	'description'      => 'Site settings',     // Optional: Page description (stored in post_excerpt)
 	'hide_save_button' => false,               // Optional: Hide save button (default: false)
 	'encrypt_at_rest'  => false,               // Optional: Encrypt entire post_content blob (native only)
+	'show_in_submenu'  => false,               // Optional: Pages mode — submenu under main options menu
+	'sort_order'       => 0,                   // Optional: Order when menu.sort is "manual"
+	'admin_bar'        => false,               // Optional: Admin bar link when user has capability
 )
 ```
 
@@ -511,6 +556,19 @@ array(
 - Useful for read-only pages or pages with custom save handlers
 - When enabled, the framework blocks standard save paths (tabs form, pages mode post save, `Manager::save_options()`, and ACF sync) for that page
 - Default: `false` (save button is shown)
+
+**Show in submenu (pages mode only):**
+- Set `show_in_submenu` to `true` to register an admin submenu item for this page under the instance's main options menu.
+- The submenu redirects to the same post editor as the pages list table link.
+- Requires `ui.mode` `'pages'`.
+
+**Sort order:**
+- Used when instance `menu.sort` is `'manual'`. Lower integers appear first.
+- Ignored when `menu.sort` is `'az'` (default).
+
+**Admin bar:**
+- Set `admin_bar` to `true` to add a top-level admin bar link to this page's options screen.
+- Respects each page's `capability`; users without access do not see the link.
 
 **Encrypt at rest (native metabox / metabox-schema integrators only):**
 - Set `encrypt_at_rest` to `true` to encrypt the **entire** serialized `post_content` value for that page (`maybe_serialize( $full_options_array )` → libsodium secretbox → `CSOPTv1:` envelope).

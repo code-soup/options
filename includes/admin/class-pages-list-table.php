@@ -70,7 +70,7 @@ class Pages_List_Table extends \WP_List_Table {
 
 		$this->_column_headers = array( $columns, $hidden, $sortable );
 
-		$pages = $this->manager->get_pages();
+		$pages = $this->manager->get_ordered_pages();
 		$items = array();
 
 		foreach ( $pages as $page ) {

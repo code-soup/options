@@ -469,8 +469,35 @@ if ( ! function_exists( 'selected' ) ) {
 
 if ( ! function_exists( 'add_submenu_page' ) ) {
 	function add_submenu_page( string $parent_slug, string $page_title, string $menu_title, string $capability, string $menu_slug, $callback = '', ?int $position = null ): string {
-		unset( $page_title, $menu_title, $capability, $callback, $position );
+		unset( $page_title, $menu_title, $capability, $position );
+		$GLOBALS['codesoup_test_submenus'][] = array(
+			'parent_slug' => $parent_slug,
+			'menu_slug'   => $menu_slug,
+			'callback'    => $callback,
+		);
 		return $parent_slug . '_page_' . $menu_slug;
+	}
+}
+
+if ( ! class_exists( 'WP_Admin_Bar' ) ) {
+	class WP_Admin_Bar {
+		/**
+		 * @var array<int, array<string, mixed>>
+		 */
+		public array $nodes = array();
+
+		/**
+		 * @param array<string, mixed> $args Node arguments.
+		 */
+		public function add_node( array $args ): void {
+			$this->nodes[] = $args;
+		}
+	}
+}
+
+if ( ! function_exists( 'is_admin_bar_showing' ) ) {
+	function is_admin_bar_showing(): bool {
+		return ! isset( $GLOBALS['codesoup_test_admin_bar_showing'] ) || (bool) $GLOBALS['codesoup_test_admin_bar_showing'];
 	}
 }
 

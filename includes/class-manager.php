@@ -51,6 +51,7 @@ class Manager {
 			'icon'     => 'dashicons-admin-generic',
 			'position' => 99,
 			'parent'   => null,
+			'sort'     => 'az',
 		),
 		'ui'             => array(
 			'mode'          => 'pages',
@@ -1100,6 +1101,121 @@ class Manager {
 	 */
 	public function get_pages(): array {
 		return $this->pages;
+	}
+
+	/**
+	 * Get registered pages ordered for admin UI (list table, menus, tabs).
+	 *
+	 * @return array<Page>
+	 */
+	public function get_ordered_pages(): array {
+		$pages     = $this->pages;
+		$sort_mode = $this->config['menu']['sort'] ?? 'az';
+
+		if ( 'manual' === $sort_mode ) {
+			uasort(
+				$pages,
+				static function ( Page $a, Page $b ): int {
+					$order = $a->sort_order <=> $b->sort_order;
+					if ( 0 !== $order ) {
+						return $order;
+					}
+
+					$title = strcasecmp( $a->title, $b->title );
+					if ( 0 !== $title ) {
+						return $title;
+					}
+
+					return strcmp( $a->id, $b->id );
+				}
+			);
+			return $pages;
+		}
+
+		uasort(
+			$pages,
+			static function ( Page $a, Page $b ): int {
+				$title = strcasecmp( $a->title, $b->title );
+				if ( 0 !== $title ) {
+					return $title;
+				}
+
+				return strcmp( $a->id, $b->id );
+			}
+		);
+
+		return $pages;
+	}
+
+	/**
+	 * Admin submenu slug for a page registered under the main options menu.
+	 *
+	 * @param string $page_id Page identifier.
+	 * @return string
+	 */
+	public function get_page_submenu_slug( string $page_id ): string {
+		return $this->get_menu_slug() . '-' . sanitize_key( $page_id );
+	}
+
+	/**
+	 * Resolve page ID from a page admin submenu slug.
+	 *
+	 * @param string $submenu_slug Submenu slug from admin menu registration.
+	 * @return string|null Page ID or null when not a page submenu.
+	 */
+	public function resolve_page_id_from_submenu_slug( string $submenu_slug ): ?string {
+		$prefix = $this->get_menu_slug() . '-';
+		if ( ! str_starts_with( $submenu_slug, $prefix ) ) {
+			return null;
+		}
+
+		$page_id = sanitize_key( substr( $submenu_slug, strlen( $prefix ) ) );
+		return isset( $this->pages[ $page_id ] ) ? $page_id : null;
+	}
+
+	/**
+	 * URL for the options screen of a registered page.
+	 *
+	 * @param string $page_id Page identifier.
+	 * @return string|null Admin URL or null when the backing post is missing.
+	 */
+	public function get_page_admin_url( string $page_id ): ?string {
+		$page = $this->get_page( $page_id );
+		if ( ! $page ) {
+			return null;
+		}
+
+		if ( 'tabs' === $this->config['ui']['mode'] && $this->admin_page ) {
+			return $this->admin_page->get_tab_url( $page_id );
+		}
+
+		$post = $this->get_post_by_page_id( $page_id );
+		if ( ! $post ) {
+			return null;
+		}
+
+		return add_query_arg(
+			array(
+				'post'   => $post->ID,
+				'action' => 'edit',
+			),
+			admin_url( 'post.php' )
+		);
+	}
+
+	/**
+	 * Whether any page is configured for admin bar links.
+	 *
+	 * @return bool
+	 */
+	public function has_admin_bar_pages(): bool {
+		foreach ( $this->pages as $page ) {
+			if ( $page->admin_bar ) {
+				return true;
+			}
+		}
+
+		return false;
 	}
 
 	/**
