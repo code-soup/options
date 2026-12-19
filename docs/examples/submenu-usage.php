@@ -9,6 +9,9 @@
  * from WordPress (`WP_Screen->id` / the hook suffix from menu registration),
  * not from hand-built `{parent}_page_{slug}` strings. See docs/admin-screen-id.md.
  *
+ * For per-page submenus under your options menu in pages mode (show_in_submenu),
+ * see 05-menu-submenu-sort-adminbar.php.
+ *
  * @package CodeSoup\Options
  */
 

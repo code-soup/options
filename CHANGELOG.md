@@ -2,6 +2,14 @@
 
 ## [Unreleased]
 
+## [1.4.0] - 2026-12-19
+
+### Added
+
+- Pages mode: per-page `show_in_submenu` registers admin submenu items under the instance main options menu
+- Instance `menu.sort` (`az` default, `manual` with per-page `sort_order`) for list table, submenus, and tab order
+- Per-page `admin_bar` links to the options screen when the user has the page capability
+
 ## [1.3.2] - 2026-12-13
 
 ### Fixed

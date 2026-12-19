@@ -267,6 +267,10 @@ if ( is_wp_error( $result ) ) {
 
 ### Instance Methods
 
+#### Page options: `show_in_submenu`, `sort_order`, `admin_bar` (v1.4.0+)
+
+On each page config: `show_in_submenu` (pages mode submenu), `sort_order` (when instance `menu.sort` is `manual`), `admin_bar` (admin bar link). Instance `menu.sort`: `az` (default) or `manual`.
+
 #### `register_page( array $page_config ): void`
 
 Register a single options page.
