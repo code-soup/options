@@ -28,6 +28,32 @@ final class PagesListTableTest extends TestCase {
 		parent::tearDown();
 	}
 
+	public function test_list_table_orders_pages_az(): void {
+		$manager = $this->createManager( 'table_sort' );
+		$manager->register_pages(
+			array(
+				array(
+					'id'         => 'b',
+					'title'      => 'Bravo',
+					'capability' => 'manage_options',
+				),
+				array(
+					'id'         => 'a',
+					'title'      => 'Alpha',
+					'capability' => 'manage_options',
+				),
+			)
+		);
+
+		$table = new Pages_List_Table( $manager );
+		$table->prepare_items();
+		$ref   = new \ReflectionProperty( $table, 'items' );
+		$ref->setAccessible( true );
+		$items = $ref->getValue( $table );
+		$this->assertSame( 'a', $items[0]['id'] );
+		$this->assertSame( 'b', $items[1]['id'] );
+	}
+
 	public function test_prepare_and_columns(): void {
 		$manager = $this->createManager( 'table' );
 		$manager->register_page(

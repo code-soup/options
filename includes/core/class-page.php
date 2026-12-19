@@ -62,6 +62,27 @@ class Page {
 	public readonly bool $encrypt_at_rest;
 
 	/**
+	 * Show this page as a submenu item under the main options menu (pages mode only).
+	 *
+	 * @var bool
+	 */
+	public readonly bool $show_in_submenu;
+
+	/**
+	 * Manual sort order when instance menu sort mode is "manual".
+	 *
+	 * @var int
+	 */
+	public readonly int $sort_order;
+
+	/**
+	 * Show a link to this page in the WordPress admin bar when the user has access.
+	 *
+	 * @var bool
+	 */
+	public readonly bool $admin_bar;
+
+	/**
 	 * Constructor
 	 *
 	 * @param array $args Page arguments.
@@ -94,5 +115,8 @@ class Page {
 			: null;
 		$this->hide_save_button = (bool) ( $args['hide_save_button'] ?? false );
 		$this->encrypt_at_rest  = (bool) ( $args['encrypt_at_rest'] ?? false );
+		$this->show_in_submenu  = (bool) ( $args['show_in_submenu'] ?? false );
+		$this->admin_bar        = (bool) ( $args['admin_bar'] ?? false );
+		$this->sort_order       = isset( $args['sort_order'] ) ? (int) $args['sort_order'] : 0;
 	}
 }

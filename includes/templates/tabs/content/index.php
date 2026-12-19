@@ -21,7 +21,7 @@ if ( ! $post ) {
 	return;
 }
 
-$pages       = $manager->get_pages();
+$pages       = $manager->get_ordered_pages();
 $active_page = $pages[ $active_tab ] ?? null;
 
 if ( ! $active_page ) {
