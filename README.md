@@ -142,6 +142,7 @@ Manager::create(
 			'icon'     => 'dashicons-admin-settings',
 			'position' => 50,
 			'parent'   => null,
+			'sort'     => 'az',          // 'az' (default) or 'manual' with per-page sort_order
 		),
 
 		// UI configuration
