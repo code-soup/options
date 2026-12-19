@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+set -euo pipefail
+email=$(git var GIT_AUTHOR_IDENT 2>/dev/null || true)
+if echo "$email" | grep -qi 'cursoragent\|cursor\.com'; then
+  echo "pre-commit: use Vlado Bosnjak <hi@codesoup.co> as author, not Cursor." >&2
+  exit 1
+fi
