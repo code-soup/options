@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+set -euo pipefail
+[ -z "${GITHUB_TOKEN_CODESOUP:-}" ] && exit 0
+login=$(GH_TOKEN="$GITHUB_TOKEN_CODESOUP" gh api user --jq .login 2>/dev/null || true)
+if [ -n "$login" ] && [ "$login" != "Bobz-zg" ]; then
+  echo "pre-push: GH_TOKEN user is $login, expected Bobz-zg. Export GITHUB_TOKEN_CODESOUP." >&2
+  exit 1
+fi
