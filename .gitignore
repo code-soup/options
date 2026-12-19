@@ -110,7 +110,7 @@ typings/
 # Yarn Integrity file
 .yarn-integrity
 package-lock.json
-# Required for wp-plugin-production-deploy (npm ci)
+# Committed for reproducible npm scripts on develop (npm ci)
 !package-lock.json
 
 # dotenv environment variables file
@@ -125,3 +125,4 @@ package-lock.json
 *.zip
 *.tgz
 .phpunit.result.cache
+.phpunit.cache/

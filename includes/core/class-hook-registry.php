@@ -50,6 +50,10 @@ class Hook_Registry {
 		add_action( 'admin_head', array( $this, 'remove_screen_options' ) );
 		add_filter( 'parent_file', array( $this, 'set_parent_file' ) );
 		add_filter( 'submenu_file', array( $this, 'set_submenu_file' ) );
+
+		if ( $this->manager->has_admin_bar_pages() ) {
+			add_action( 'admin_bar_menu', array( $this, 'register_admin_bar_menu' ), 100 );
+		}
 		add_filter( 'wp_insert_post_data', array( $this, 'prevent_title_update' ), 10, 2 );
 		add_filter( 'wp_insert_post_data', array( $this, 'prevent_save_on_read_only_page' ), 10, 2 );
 
@@ -110,7 +114,7 @@ class Hook_Registry {
 		$config        = $this->manager->get_config();
 
 		if ( ! empty( $config['menu']['parent'] ) ) {
-			add_submenu_page(
+			$hook = add_submenu_page(
 				$config['menu']['parent'],
 				$config['menu']['label'],
 				$config['menu']['label'],
@@ -119,7 +123,7 @@ class Hook_Registry {
 				$menu_callback
 			);
 		} else {
-			add_menu_page(
+			$hook = add_menu_page(
 				$config['menu']['label'],
 				$config['menu']['label'],
 				$min_capability,
@@ -127,6 +131,100 @@ class Hook_Registry {
 				$menu_callback,
 				$config['menu']['icon'],
 				$config['menu']['position']
+			);
+		}
+
+		if ( is_string( $hook ) && '' !== $hook ) {
+			$this->manager->set_admin_menu_hook( $hook );
+		}
+
+		$this->register_page_submenus( $menu_slug );
+	}
+
+	/**
+	 * Register per-page admin submenus (pages mode only).
+	 *
+	 * @param string $parent_slug Parent menu slug for submenu registration.
+	 * @return void
+	 */
+	private function register_page_submenus( string $parent_slug ): void {
+		$config = $this->manager->get_config();
+		if ( 'pages' !== ( $config['ui']['mode'] ?? 'pages' ) ) {
+			return;
+		}
+
+		foreach ( $this->manager->get_ordered_pages() as $page ) {
+			if ( ! $page->show_in_submenu ) {
+				continue;
+			}
+
+			add_submenu_page(
+				$parent_slug,
+				$page->title,
+				$page->title,
+				$page->capability,
+				$this->manager->get_page_submenu_slug( $page->id ),
+				array( $this, 'handle_page_submenu_redirect' )
+			);
+		}
+	}
+
+	/**
+	 * Redirect a page submenu click to the options post editor.
+	 *
+	 * @return void
+	 */
+	public function handle_page_submenu_redirect(): void {
+		$slug = isset( $_GET['page'] ) ? sanitize_key( wp_unslash( $_GET['page'] ) ) : '';
+		$page_id = $this->manager->resolve_page_id_from_submenu_slug( $slug );
+
+		if ( null === $page_id ) {
+			wp_die( esc_html__( 'Invalid options page.', 'codesoup-options' ) );
+		}
+
+		$page = $this->manager->get_page( $page_id );
+		if ( ! $page || ! current_user_can( $page->capability ) ) {
+			wp_die( esc_html__( 'You do not have permission to access this page.', 'codesoup-options' ) );
+		}
+
+		$url = $this->manager->get_page_admin_url( $page_id );
+		if ( ! $url ) {
+			wp_die( esc_html__( 'Options page is not available.', 'codesoup-options' ) );
+		}
+
+		wp_safe_redirect( $url );
+		exit;
+	}
+
+	/**
+	 * Add admin bar links for pages that opt in.
+	 *
+	 * @param \WP_Admin_Bar $wp_admin_bar Admin bar instance.
+	 * @return void
+	 */
+	public function register_admin_bar_menu( \WP_Admin_Bar $wp_admin_bar ): void {
+		if ( ! is_admin_bar_showing() ) {
+			return;
+		}
+
+		$instance_key = $this->manager->get_instance_key();
+
+		foreach ( $this->manager->get_ordered_pages() as $page ) {
+			if ( ! $page->admin_bar || ! current_user_can( $page->capability ) ) {
+				continue;
+			}
+
+			$url = $this->manager->get_page_admin_url( $page->id );
+			if ( ! $url ) {
+				continue;
+			}
+
+			$wp_admin_bar->add_node(
+				array(
+					'id'    => sprintf( 'codesoup-options-%s-%s', $instance_key, $page->id ),
+					'title' => $page->title,
+					'href'  => $url,
+				)
 			);
 		}
 	}
@@ -315,6 +413,20 @@ class Hook_Registry {
 		$screen = Path_Helper::get_current_screen();
 		if ( ! $screen || $screen->post_type !== $this->manager->get_post_type() ) {
 			return $submenu_file;
+		}
+
+		$post_id = isset( $_GET['post'] ) ? (int) $_GET['post'] : 0;
+		if ( $post_id > 0 ) {
+			$post = get_post( $post_id );
+			if ( $post ) {
+				$page_id = $this->manager->resolve_page_id_for_post( $post );
+				if ( null !== $page_id ) {
+					$page = $this->manager->get_page( $page_id );
+					if ( $page && $page->show_in_submenu ) {
+						return $this->manager->get_page_submenu_slug( $page_id );
+					}
+				}
+			}
 		}
 
 		return $this->manager->get_menu_slug();

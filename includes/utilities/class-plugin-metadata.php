@@ -22,7 +22,7 @@ final class Plugin_Metadata {
 	/**
 	 * Plugin version (semver).
 	 */
-	public const VERSION = '1.3.2';
+	public const VERSION = '1.4.0';
 
 	/**
 	 * Minimum WordPress version.

@@ -2,25 +2,30 @@
 
 ## [Unreleased]
 
+## [1.4.0] - 2026-12-19
+
+### Added
+
+- Pages mode: per-page `show_in_submenu` registers admin submenu items under the instance main options menu
+- Instance `menu.sort` (`az` default, `manual` with per-page `sort_order`) for list table, submenus, and tab order
+- Per-page `admin_bar` links to the options screen when the user has the page capability
+
 ## [1.3.2] - 2026-12-13
 
 ### Fixed
 
 - Tabbed admin UI screen ID resolution when `menu.parent` does not match the WordPress submenu parent slug (empty metaboxes and skipped registration)
 
-## [1.3.1] - 2026-12-13
+## [1.3.0] - 2026-12-13
 
 ### Changed
 
-- Minimum PHP version is **8.2** across `composer.json`, plugin headers, `Plugin_Metadata`, and readmes (project requirement)
-- Corrects **1.3.0** documentation and shipped metadata that incorrectly required PHP **8.4** on the `v1.3.0` tag; runtime on current `master` matches **8.2**
-
-## [1.3.0] - 2026-12-13
+- Minimum PHP version is **8.2** (project requirement; 1.3.0 release notes below incorrectly listed 8.4)
 
 ### Added
 
 - Per-page `encrypt_at_rest` for native `post_content` blob encryption (`CSOPTv1` envelope, libsodium secretbox) via `Manager::save_options()` / `get_options()`
-- `Content_Cipher` utility and encryption-related WordPress filters and actions
+- `Content_Cipher` utility, encryption-related filters and actions (see `docs/filters-hooks.md`)
 
 ### Fixed
 
@@ -84,7 +89,7 @@
 
 ### Migration
 
-See the migration guide on the `develop` branch for the v1.1 upgrade path. Existing code will continue to work but will show deprecation warnings until migrated.
+See [docs/migration-v1.1.md](docs/migration-v1.1.md) for upgrade guide. Existing code will continue to work but will show deprecation warnings until migrated.
 
 ## [1.0.1] - 2026-03-01
 
