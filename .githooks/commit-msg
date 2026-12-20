@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+set -euo pipefail
+msg_file="${1:?}"
+if grep -qiE 'co-authored-by:.*(cursor|grok|cursoragent)' "$msg_file"; then
+  echo "commit-msg: remove Cursor/Grok Co-authored-by lines before committing." >&2
+  exit 1
+fi
+if grep -qiE 'made with cursor|cursor agent' "$msg_file"; then
+  echo "commit-msg: remove agent attribution from commit message." >&2
+  exit 1
+fi
